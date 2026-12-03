@@ -1,6 +1,6 @@
 # Backend · Quarkus Java (Maven)
 
-The Stackverse backend in Java 21 with Quarkus 3.37, Maven, RESTEasy Reactive,
+The Stackverse backend in Java 21 with Quarkus 4.0 with Jackson 3, Maven, RESTEasy Reactive,
 JDBC against PostgreSQL, Flyway migrations, SmallRye JWT bearer authentication,
 structured JSON logging, OpenTelemetry export, and container packaging.
 

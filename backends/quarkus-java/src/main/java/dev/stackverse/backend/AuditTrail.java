@@ -4,12 +4,12 @@ import static dev.stackverse.backend.PersistenceSupport.execute;
 import static dev.stackverse.backend.PersistenceSupport.now;
 import static dev.stackverse.backend.PersistenceSupport.params;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.sql.Connection;
 import java.util.Map;
 import java.util.UUID;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 @ApplicationScoped
 final class AuditTrail {
@@ -29,7 +29,7 @@ final class AuditTrail {
         String detailJson;
         try {
             detailJson = detail == null ? null : mapper.writeValueAsString(detail);
-        } catch (JsonProcessingException error) {
+        } catch (JacksonException error) {
             throw new IllegalStateException(error);
         }
         execute(

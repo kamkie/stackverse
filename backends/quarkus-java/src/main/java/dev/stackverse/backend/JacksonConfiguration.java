@@ -1,19 +1,22 @@
 package dev.stackverse.backend;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.cfg.CoercionAction;
-import com.fasterxml.jackson.databind.cfg.CoercionInputShape;
-import com.fasterxml.jackson.databind.type.LogicalType;
-import io.quarkus.jackson.ObjectMapperCustomizer;
+import io.quarkus.jackson.JsonMapperBuilderCustomizer;
 import jakarta.inject.Singleton;
+import tools.jackson.databind.cfg.CoercionAction;
+import tools.jackson.databind.cfg.CoercionInputShape;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.type.LogicalType;
 
 @Singleton
-class JacksonConfiguration implements ObjectMapperCustomizer {
+class JacksonConfiguration implements JsonMapperBuilderCustomizer {
     @Override
-    public void customize(ObjectMapper mapper) {
-        var textualCoercion = mapper.coercionConfigFor(LogicalType.Textual);
-        textualCoercion.setCoercion(CoercionInputShape.Integer, CoercionAction.Fail);
-        textualCoercion.setCoercion(CoercionInputShape.Float, CoercionAction.Fail);
-        textualCoercion.setCoercion(CoercionInputShape.Boolean, CoercionAction.Fail);
+    public void customize(JsonMapper.Builder builder) {
+        builder.withCoercionConfig(
+                LogicalType.Textual,
+                textualCoercion -> {
+                    textualCoercion.setCoercion(CoercionInputShape.Integer, CoercionAction.Fail);
+                    textualCoercion.setCoercion(CoercionInputShape.Float, CoercionAction.Fail);
+                    textualCoercion.setCoercion(CoercionInputShape.Boolean, CoercionAction.Fail);
+                });
     }
 }

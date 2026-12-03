@@ -1,7 +1,5 @@
 package dev.stackverse.backend;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.quarkus.flyway.FlywayConfigurationCustomizer;
 import io.quarkus.runtime.ShutdownEvent;
 import io.quarkus.runtime.StartupEvent;
@@ -26,6 +24,9 @@ import org.flywaydb.core.api.callback.Context;
 import org.flywaydb.core.api.callback.Event;
 import org.flywaydb.core.api.configuration.FluentConfiguration;
 import org.jboss.logging.Logger;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 
 @ApplicationScoped
 public class ApplicationLifecycle {
@@ -126,7 +127,7 @@ public class ApplicationLifecycle {
                     "success",
                     "Message seed '" + language + "' imported",
                     fields);
-        } catch (IOException | SQLException error) {
+        } catch (JacksonException | SQLException error) {
             throw new IllegalStateException("Unable to import message seed " + file, error);
         }
     }
