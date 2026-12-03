@@ -41,14 +41,13 @@ docker compose up -d
 docker compose logs -f          # or: docker compose logs -f keycloak
 ```
 
-A `postgres-data` volume created before the postgres 18 bump (2026-07-03) is
-17-format and unusable — if postgres exits at startup or comes up empty, wipe
-and recreate: `docker compose down -v && docker compose up -d`.
+Before upgrading an existing PostgreSQL 18 installation, follow the
+[PostgreSQL 19 migration and rollback procedure](../infra/postgresql/README.md).
+Compose starts 19 on a separate volume. An older database requires a major-version
+migration before this service can use its data.
 
-The same wipe applies when switching which backend implementation runs against
-the volume: each backend owns its schema and applies its own migrations
-(backends/README.md), so a database initialized by one backend makes another
-backend's migrations fail at startup.
+Each backend owns its schema and applies its own migrations. Use a separate
+Compose project or database when switching backend implementations.
 
 ## 2b. Full stack (dev mode, one terminal tab per module)
 
@@ -652,5 +651,3 @@ implementation's README.
 The observability stack is dev-grade by design: one container, no
 persistence, no auth hardening. Production wiring is out of scope (see
 docs/INTENT.md).
-
-For existing PostgreSQL 18 installations, follow the [PostgreSQL 19 migration and rollback procedure](../infra/postgresql/README.md) before starting the stack.
