@@ -652,3 +652,5 @@ implementation's README.
 The observability stack is dev-grade by design: one container, no
 persistence, no auth hardening. Production wiring is out of scope (see
 docs/INTENT.md).
+
+For existing PostgreSQL 18 installations, follow the [PostgreSQL 19 migration and rollback procedure](../infra/postgresql/README.md) before starting the stack.
