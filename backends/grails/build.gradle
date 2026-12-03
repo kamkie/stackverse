@@ -35,7 +35,7 @@ dependencies {
     implementation "org.apache.grails:grails-databinding"
     implementation "org.apache.grails:grails-data-hibernate5"
 
-    runtimeOnly "org.postgresql:postgresql:42.7.14"
+    runtimeOnly "org.postgresql:postgresql:42.7.15"
     profile "org.codehaus.plexus:plexus-utils:4.2.0"
     implementation "com.zaxxer:HikariCP"
 
