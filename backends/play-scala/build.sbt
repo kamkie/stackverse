@@ -31,10 +31,10 @@ lazy val root = (project in file("."))
     libraryDependencies ++= Seq(
       guice,
       "com.zaxxer" % "HikariCP" % "7.1.0",
-      "org.postgresql" % "postgresql" % "42.7.14",
+      "org.postgresql" % "postgresql" % "42.7.15",
       "org.flywaydb" % "flyway-core" % "13.13.0",
       "org.flywaydb" % "flyway-database-postgresql" % "13.13.0",
-      "com.nimbusds" % "nimbus-jose-jwt" % "10.10",
+      "com.nimbusds" % "nimbus-jose-jwt" % "10.11",
       "io.opentelemetry" % "opentelemetry-api" % "1.68.0",
       "io.opentelemetry" % "opentelemetry-sdk" % "1.68.0",
       "io.opentelemetry" % "opentelemetry-sdk-extension-autoconfigure" % "1.68.0",
