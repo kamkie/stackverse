@@ -4,12 +4,12 @@ import static dev.stackverse.backend.PersistenceSupport.execute;
 import static dev.stackverse.backend.PersistenceSupport.now;
 import static dev.stackverse.backend.PersistenceSupport.params;
 
-import tools.jackson.core.JacksonException;
-import tools.jackson.databind.ObjectMapper;
 import jakarta.enterprise.context.ApplicationScoped;
 import java.sql.Connection;
 import java.util.Map;
 import java.util.UUID;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 @ApplicationScoped
 final class AuditTrail {

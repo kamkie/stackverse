@@ -1,11 +1,11 @@
 package dev.stackverse.backend;
 
+import java.util.ArrayList;
+import java.util.List;
 import tools.jackson.core.JsonParser;
 import tools.jackson.core.JsonToken;
 import tools.jackson.databind.DeserializationContext;
 import tools.jackson.databind.ValueDeserializer;
-import java.util.ArrayList;
-import java.util.List;
 
 public final class RequestJsonDeserializers {
     private RequestJsonDeserializers() {}

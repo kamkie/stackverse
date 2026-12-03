@@ -245,8 +245,7 @@ class BackendSupportTest {
 
     @Test
     void conditionalEtagResponsesRetainNoCacheHeader() {
-        HttpResponses responses =
-                new HttpResponses(new tools.jackson.databind.ObjectMapper());
+        HttpResponses responses = new HttpResponses(new tools.jackson.databind.ObjectMapper());
         Response initial = responses.etag(requestContext(null), Map.of("message", "hello"), null);
         Response notModified =
                 responses.etag(

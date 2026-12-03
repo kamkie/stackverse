@@ -1,6 +1,5 @@
 package dev.stackverse.backend;
 
-import tools.jackson.databind.exc.MismatchedInputException;
 import io.quarkus.security.AuthenticationFailedException;
 import io.quarkus.security.identity.SecurityIdentity;
 import jakarta.annotation.Priority;
@@ -28,6 +27,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.jboss.logging.Logger;
+import tools.jackson.databind.exc.MismatchedInputException;
 
 record FieldViolation(String field, String messageKey) {}
 
