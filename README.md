@@ -168,6 +168,8 @@ from [`tokei`](https://github.com/XAMPPRocky/tokei); the single generator is
 All run modes (frontend-only dev, full stack, observability, logs) are covered
 in [docs/RUNNING.md](docs/RUNNING.md); the short version:
 
+For an existing PostgreSQL 18 installation, follow the [volume migration and rollback guide](infra/postgresql/README.md) before starting the stack.
+
 Infrastructure only (PostgreSQL, Redis, Keycloak with a pre-imported realm):
 
 ```sh

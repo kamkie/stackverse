@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-tmp=$(mktemp -d)
-project="svpgtest-$(cat /proc/sys/kernel/random/uuid)"
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/svpgtest-XXXXXXXXXXXX")
+project=$(basename "$tmp" | tr A-Z a-z)
 compose=(docker compose -p "$project" -f compose.yaml)
 cat > "$tmp/isolated.yaml" <<'YAML'
 services:
@@ -33,16 +33,16 @@ check() {
     test "$("$@" "${psql_args[@]}" -c 'select current_setting('\''server_version_num'\'')::int / 10000')" = "$major"
     test "$("$@" "${psql_args[@]}" -c 'select value from upgrade_probe where id=1')" = preserved
 }
-"${old[@]}" up -d --wait postgres
+"${old[@]}" up -d --wait --no-deps postgres
 "${old[@]}" "${psql_args[@]}" -c "create table upgrade_probe(id serial primary key, value text); insert into upgrade_probe(value) values ('preserved')"
 check 18 "${old[@]}"
 "${old[@]}" exec -T postgres pg_dump -U stackverse -d stackverse -Fc > "$tmp/stackverse.dump"
-"${old[@]}" down
-"${new[@]}" up -d --wait postgres
+"${old[@]}" stop postgres
+"${new[@]}" up -d --wait --no-deps postgres
 "${new[@]}" exec -T postgres pg_restore --exit-on-error --single-transaction -U stackverse -d stackverse < "$tmp/stackverse.dump"
 check 19 "${new[@]}"
 test "$("${new[@]}" "${psql_args[@]}" -c "insert into upgrade_probe(value) values ('new') returning id" | head -n1)" = 2
-"${new[@]}" down
-"${old[@]}" up -d --wait postgres
+"${new[@]}" stop postgres
+"${old[@]}" up -d --wait --no-deps postgres
 check 18 "${old[@]}"
 test "$("${old[@]}" "${psql_args[@]}" -c 'select count(*) from upgrade_probe')" = 1

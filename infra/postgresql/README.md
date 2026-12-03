@@ -21,19 +21,19 @@ tablespaces, inventory and back them up separately before upgrading.
    ```
 
 3. Record application-specific row counts and representative values. Stop
-   Compose with `docker compose down` (preserve volumes). Switch to the
+   PostgreSQL with `docker compose stop postgres`. Switch to the
    PostgreSQL 19 checkout, keeping the same Compose project name. Verify that
    its new volume has never been used. Start only PostgreSQL:
 
    ```bash
-   docker compose up -d --wait postgres
+   docker compose up -d --wait --no-deps postgres
    docker compose exec -T postgres pg_restore --exit-on-error --single-transaction -U stackverse -d stackverse < "$backup_dir/stackverse.dump"
    ```
 
 4. Compare the recorded counts and values on 19 and verify ownership and
    application reads. Resume writers only after accepting the result.
-5. To roll back **before resuming writes**, stop Compose, switch back to the
-   PostgreSQL 18 checkout, and run `docker compose up -d --wait postgres`
+5. To roll back **before resuming writes**, run `docker compose stop postgres`, switch back to the
+   PostgreSQL 18 checkout, and run `docker compose up -d --wait --no-deps postgres`
    with the original project name. Verify the same data before restarting
    the other services. Writes accepted on 19 require explicit reconciliation
    before a rollback. Retain the old volume and backup.
