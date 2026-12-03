@@ -246,7 +246,7 @@ class BackendSupportTest {
     @Test
     void conditionalEtagResponsesRetainNoCacheHeader() {
         HttpResponses responses =
-                new HttpResponses(new com.fasterxml.jackson.databind.ObjectMapper());
+                new HttpResponses(new tools.jackson.databind.ObjectMapper());
         Response initial = responses.etag(requestContext(null), Map.of("message", "hello"), null);
         Response notModified =
                 responses.etag(

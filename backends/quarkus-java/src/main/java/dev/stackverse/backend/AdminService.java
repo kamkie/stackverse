@@ -7,8 +7,8 @@ import static dev.stackverse.backend.PersistenceSupport.query;
 import static dev.stackverse.backend.PersistenceSupport.queryOne;
 import static dev.stackverse.backend.PersistenceSupport.scalarLong;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.ws.rs.core.Response;
 import java.sql.Connection;
@@ -322,7 +322,7 @@ public class AdminService {
         if (entry.detail() != null) {
             try {
                 detail = mapper.readValue(entry.detail(), Map.class);
-            } catch (JsonProcessingException error) {
+            } catch (JacksonException error) {
                 detail = Map.of();
             }
         }
