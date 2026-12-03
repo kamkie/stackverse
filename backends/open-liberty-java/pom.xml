@@ -19,7 +19,7 @@
     <version.flyway>13.13.0</version.flyway>
     <version.google-java-format>1.35.0</version.google-java-format>
     <version.jersey>4.0.3</version.jersey>
-    <version.mockito>5.24.0</version.mockito>
+    <version.mockito>5.25.0</version.mockito>
     <version.spotless>3.12.0</version.spotless>
     <version.testcontainers>2.0.5</version.testcontainers>
   </properties>
@@ -40,7 +40,7 @@
     <dependency>
       <groupId>org.postgresql</groupId>
       <artifactId>postgresql</artifactId>
-      <version>42.7.14</version>
+      <version>42.7.15</version>
     </dependency>
     <dependency>
       <groupId>com.zaxxer</groupId>
