@@ -99,7 +99,7 @@ Status against the template in [docs/LOGGING.md](../../docs/LOGGING.md) §10;
 | Requirement | Status |
 |---|---|
 | stdout-only logging | ✅ |
-| OTLP log export behind `OTEL_SDK_DISABLED` | ✅ (OpenTelemetry SDK logging handler) |
+| OTLP log export behind `OTEL_SDK_DISABLED` | ✅ (OpenTelemetry logging instrumentation) |
 | lifecycle events at `INFO` | ✅ |
 | expected 4xx not logged as errors | ✅ |
 | secrets kept out of logs | ✅ |
