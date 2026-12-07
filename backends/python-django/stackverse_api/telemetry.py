@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from opentelemetry import _logs, metrics, trace
+from opentelemetry import logs, metrics, trace
 from opentelemetry.exporter.otlp.proto.grpc.log_exporter import OTLPLogExporter
 from opentelemetry.exporter.otlp.proto.grpc.metric_exporter import OTLPMetricExporter
 from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
@@ -41,7 +41,7 @@ def configure_telemetry() -> None:
 
     _logger_provider = LoggerProvider(resource=resource)
     _logger_provider.add_log_record_processor(BatchLogRecordProcessor(OTLPLogExporter()))
-    _logs.set_logger_provider(_logger_provider)
+    logs.set_logger_provider(_logger_provider)
     LoggingInstrumentor().instrument(set_logging_format=False, enable_log_auto_instrumentation=True)
 
     PsycopgInstrumentor().instrument()
