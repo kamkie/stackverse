@@ -9,8 +9,8 @@ this file covers only what is specific to this stack.
 
 ## Run it locally
 
-Prerequisites: Rust 1.96, the compose infra (`docker compose up -d` at the
-repo root).
+Prerequisites: Rust 1.96, CMake, a C compiler, and the compose infra
+(`docker compose up -d` at the repo root).
 
 ```sh
 cd backends/rust-axum
@@ -78,8 +78,8 @@ docker build -t stackverse/backend-rust-axum:local -f backends/rust-axum/Dockerf
   exported through OTLP/HTTP using standard `OTEL_*` exporter variables; console
   output remains JSON by default.
 - **HTTP client TLS stays explicit** — `reqwest` uses Rustls without a bundled
-  provider and the binary installs Rustls's Ring provider before constructing
-  clients, avoiding an AWS-LC/CMake requirement in the Docker build.
+  provider and the binary installs Rustls's AWS-LC provider before constructing
+  clients. Building AWS-LC requires CMake and a C compiler.
 
 ## Deliberate deviations worth comparing
 
