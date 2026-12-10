@@ -50,6 +50,10 @@ from the repo root:
 docker build -t stackverse/backend-python-fastapi:local -f backends/python-fastapi/Dockerfile .
 ```
 
+For Python 3.16, `psycopg-binary` wheels are not yet available; this variant
+uses the pure Python implementation with the system `libpq` instead. The
+container installs native build tools for dependencies without 3.16 wheels.
+
 ## What this implementation demonstrates
 
 - **FastAPI with typed Pydantic boundaries** — handlers live in resource-oriented
