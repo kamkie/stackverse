@@ -13,8 +13,8 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
-    "@solidjs/web": "2.0.4",
-    "solid-js": "2.0.4"
+    "@solidjs/web": "2.0.5",
+    "solid-js": "2.0.5"
   },
   "devDependencies": {
     "@solidjs/testing-library": "1.0.0-rc.2",
@@ -24,7 +24,7 @@
     "@vitest/coverage-v8": "^4.1.12",
     "jsdom": "^31.0.1",
     "typescript": "^6.0.3",
-    "vite": "^8.4.0",
+    "vite": "^8.4.1",
     "vitest": "^4.1.12"
   }
 }
