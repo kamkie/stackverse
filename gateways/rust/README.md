@@ -79,6 +79,8 @@ placeholder page.
 
 ## Run
 
+Building requires Rust 1.96, CMake, and a C compiler.
+
 ```sh
 # infra first, from the repo root: docker compose up -d
 cargo run
