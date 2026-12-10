@@ -84,7 +84,7 @@ pub fn app(state: AppState) -> Router {
 
 pub fn install_tls_provider() {
     // Tests create several harnesses; the first successful install is enough.
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
 }
 
 async fn healthz() -> StatusCode {

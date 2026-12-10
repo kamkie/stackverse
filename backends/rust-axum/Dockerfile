@@ -3,6 +3,7 @@
 #   docker build -t stackverse/backend-rust-axum:local -f backends/rust-axum/Dockerfile .
 
 FROM rust:1.100.0-trixie AS build
+RUN apt-get update && apt-get install -y --no-install-recommends cmake && rm -rf /var/lib/apt/lists/*
 WORKDIR /build
 COPY backends/rust-axum/Cargo.toml backends/rust-axum/Cargo.lock ./
 COPY backends/rust-axum/migrations ./migrations
