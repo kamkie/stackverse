@@ -9,8 +9,8 @@ this file covers only what is specific to this stack.
 
 ## Run it locally
 
-Prerequisites: Rust 1.96, the compose infra (`docker compose up -d` at the
-repo root).
+Prerequisites: Rust 1.96, CMake, a C compiler, and the compose infra
+(`docker compose up -d` at the repo root).
 
 ```sh
 cd backends/rust-axum
