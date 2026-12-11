@@ -3,10 +3,10 @@
 #   docker build -t stackverse/backend-python-fastapi:local -f backends/python-fastapi/Dockerfile .
 
 FROM python:3.16.0a2-slim AS build
-RUN apt-get update && apt-get install -y --no-install-recommends build-essential && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential libffi-dev && rm -rf /var/lib/apt/lists/*
 WORKDIR /build
 RUN python -m venv /venv
-ENV PATH="/venv/bin:${PATH}" GRPC_PYTHON_BUILD_EXT_COMPILER_JOBS=2
+ENV PATH="/venv/bin:${PATH}" GRPC_PYTHON_BUILD_EXT_COMPILER_JOBS=4
 RUN python -m pip install --upgrade pip
 COPY backends/python-fastapi/pyproject.toml ./
 COPY backends/python-fastapi/stackverse_backend stackverse_backend
