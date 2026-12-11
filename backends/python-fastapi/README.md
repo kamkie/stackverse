@@ -51,6 +51,9 @@ from the repo root:
 docker build -t stackverse/backend-python-fastapi:local -f backends/python-fastapi/Dockerfile .
 ```
 
+The image build uses four parallel gRPC compiler jobs. On low-memory hosts,
+pass `--build-arg GRPC_PYTHON_BUILD_EXT_COMPILER_JOBS=1` to reduce memory use.
+
 The container uses the Python 3.16 alpha and is exercised by the conformance
 suite. Since `psycopg-binary` wheels are not yet available for 3.16, it uses
 the pure Python implementation with system `libpq` instead. The container
