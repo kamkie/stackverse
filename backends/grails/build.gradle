@@ -1,6 +1,6 @@
 plugins {
     id "groovy"
-    id "org.apache.grails.gradle.grails-web" version "8.0.0"
+    id "org.apache.grails.gradle.grails-web" version "8.1.0"
     id "codenarc"
     id "jacoco"
 }
@@ -36,7 +36,7 @@ dependencies {
     implementation "org.apache.grails:grails-data-hibernate5"
 
     runtimeOnly "org.postgresql:postgresql:42.7.15"
-    profile "org.codehaus.plexus:plexus-utils:4.2.0"
+    profile "org.codehaus.plexus:plexus-utils:4.3.0"
     implementation "com.zaxxer:HikariCP"
 
     testImplementation "org.apache.grails:grails-testing-support-web"
