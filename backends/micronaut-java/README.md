@@ -1,6 +1,6 @@
 # Backend - Micronaut (Java)
 
-Micronaut 5.0 · Java 25 · Gradle · Netty · HikariCP/JDBC · Flyway · PostgreSQL.
+Micronaut 5.2 · Java 25 · Gradle · Netty · HikariCP/JDBC · Flyway · PostgreSQL.
 
 Shared behavior (endpoints, env vars, rules) is documented in
 [backends/README.md](../README.md) and [docs/SPEC.md](../../docs/SPEC.md) - this file
@@ -39,6 +39,10 @@ Container image (repo root as context - the image ships the message seed):
 ```sh
 docker build -t stackverse/backend-micronaut-java:local -f backends/micronaut-java/Dockerfile .
 ```
+
+The Docker build caches the Gradle distribution in its own layer. A BuildKit
+module cache lets `installDist` reuse downloads across source changes while
+avoiding a separate resolution of test dependencies.
 
 ## Idioms this implementation demonstrates
 
