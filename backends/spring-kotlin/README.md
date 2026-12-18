@@ -7,6 +7,11 @@ Shared behavior (endpoints, env vars, rules) is documented in
 [backends/README.md](../README.md) and [docs/SPEC.md](../../docs/SPEC.md) — this file
 covers only what is specific to this stack.
 
+The [CodeQL workflow](../../.github/workflows/codeql.yml) compiles this backend
+for Java/Kotlin analysis. CodeQL CLI 2.27.7 supports Kotlin versions below
+2.4.30, so the JVM, Spring and JPA plugins stay together on 2.4.21 until
+the extractor supports Kotlin 2.5.
+
 ## Run locally (without Docker)
 
 Infrastructure first, from the repo root: `docker compose up -d` (PostgreSQL :5432,
