@@ -40,6 +40,11 @@ Container image (repo root as context — the image ships the message seed):
 docker build -t stackverse/backend-spring-kotlin:local -f backends/spring-kotlin/Dockerfile .
 ```
 
+The wrapper retries the Gradle distribution download up to twice after a
+connection failure. The Docker build caches the distribution in its own
+layer and uses a BuildKit module cache for `bootJar`. This avoids fetching
+test dependencies during each frontend's end-to-end image build.
+
 ## Idioms this implementation demonstrates
 
 - **Package by feature, not by layer** — `bookmark/`, `message/`, `moderation/`,

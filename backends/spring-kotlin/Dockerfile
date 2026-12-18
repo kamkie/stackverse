@@ -4,13 +4,15 @@
 
 FROM eclipse-temurin:25-jdk-alpine AS build
 WORKDIR /build
-# wrapper + build scripts first so the dependency layer caches across source changes
+# Cache the Gradle distribution independently of application changes.
 COPY backends/spring-kotlin/gradlew ./
 COPY backends/spring-kotlin/gradle gradle
+RUN sh gradlew --version
 COPY backends/spring-kotlin/settings.gradle.kts backends/spring-kotlin/build.gradle.kts ./
-RUN sh gradlew dependencies --no-daemon --quiet
 COPY backends/spring-kotlin/src src
-RUN sh gradlew bootJar --no-daemon
+# Resolve only the configurations needed to package the application.
+RUN --mount=type=cache,id=stackverse-spring-kotlin-modules,target=/root/.gradle/caches/modules-2,sharing=locked \
+    sh gradlew bootJar --no-daemon
 
 FROM eclipse-temurin:25-jre-alpine
 RUN addgroup -S app && adduser -S app -G app
