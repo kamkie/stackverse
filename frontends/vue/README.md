@@ -7,6 +7,10 @@ app has no stylesheets of its own. All user-facing text comes from
 render as their last segment so admins can translate them later through the
 Messages screen without a deploy.
 
+If a message search is still running when a save or deletion succeeds, the
+page repeats the search and uses only the newest response. This keeps an
+older result from restoring a deleted row or overwriting an edit.
+
 ## Commands
 
 ```sh
