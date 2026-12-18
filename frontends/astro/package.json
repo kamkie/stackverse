@@ -25,7 +25,7 @@
     "astro": "^7.4.13",
     "jsdom": "^29.1.1",
     "typescript": "^6.0.3",
-    "vite": "^8.3.8",
+    "vite": "^8.4.4",
     "vite-plugin-solid": "^2.11.17",
     "vitest": "^5.1.1"
   }
