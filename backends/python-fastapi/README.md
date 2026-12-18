@@ -1,6 +1,7 @@
 # Backend · Python FastAPI
 
-The Stackverse backend in Python 3.14: **FastAPI** with plain `psycopg`
+The Stackverse backend, tested locally and in unit CI with Python 3.14:
+**FastAPI** with plain `psycopg`
 queries against PostgreSQL, JWT bearer authentication with PyJWT against
 Keycloak's JWKS, and structured stdout logging. Shared behavior, endpoints,
 and environment variables are documented once in [backends/README.md](../README.md)
@@ -49,6 +50,11 @@ from the repo root:
 ```sh
 docker build -t stackverse/backend-python-fastapi:local -f backends/python-fastapi/Dockerfile .
 ```
+
+The container uses the Python 3.16 alpha and is exercised by the conformance
+suite. Since `psycopg-binary` wheels are not yet available for 3.16, it uses
+the pure Python implementation with system `libpq` instead. The container
+installs native build tools for dependencies without 3.16 wheels.
 
 ## What this implementation demonstrates
 
