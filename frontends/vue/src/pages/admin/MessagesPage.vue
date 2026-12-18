@@ -31,6 +31,7 @@ const form = ref({
 });
 
 let reloadTimer: number | undefined;
+let latestLoad = 0;
 
 function openForm(message?: Message): void {
     editing.value = message ?? null;
@@ -55,6 +56,7 @@ function bodyFromForm(): MessageInput {
 }
 
 async function loadMessages(): Promise<void> {
+    const request = ++latestLoad;
     loading.value = true;
     error.value = null;
     try {
@@ -70,21 +72,29 @@ async function loadMessages(): Promise<void> {
                 },
             }),
         );
+        if (request !== latestLoad) return;
         messages.value = result.items;
         totalPages.value = result.totalPages;
     } catch (caught) {
+        if (request !== latestLoad) return;
         error.value = caught instanceof Error ? caught.message : "Failed to load messages";
     } finally {
-        loading.value = false;
+        if (request === latestLoad) loading.value = false;
     }
 }
 
 function scheduleReload(): void {
     if (reloadTimer !== undefined) window.clearTimeout(reloadTimer);
     reloadTimer = window.setTimeout(() => {
-        page.value = 0;
-        void loadMessages();
+        if (page.value === 0) void loadMessages();
+        else page.value = 0;
     }, 250);
+}
+
+async function refreshAfterWrite(): Promise<void> {
+    // An overlapping search may still return the pre-write rows.
+    if (loading.value) void loadMessages();
+    await loadBundle();
 }
 
 async function saveMessage(): Promise<void> {
@@ -107,7 +117,7 @@ async function saveMessage(): Promise<void> {
             showToast(t("ui.toast.message-created"));
         }
         formOpen.value = false;
-        await loadBundle();
+        await refreshAfterWrite();
     } catch (caught) {
         fieldErrors.value = toFieldErrorMap(fieldErrorsOf(caught));
         if (Object.keys(fieldErrors.value).length === 0) {
@@ -128,7 +138,7 @@ async function deleteMessage(): Promise<void> {
         messages.value = messages.value.filter((message) => message.id !== target.id);
         deleting.value = null;
         showToast(t("ui.toast.message-deleted"));
-        await loadBundle();
+        await refreshAfterWrite();
     } catch (caught) {
         const message = caught instanceof Error ? caught.message : "Unable to delete message";
         error.value = message;
