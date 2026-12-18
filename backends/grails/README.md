@@ -1,6 +1,6 @@
 # Backend - Grails (Groovy)
 
-Grails 8.0 · Groovy · Java 25 · GORM/Hibernate · Spring Security resource
+Grails 8.1 · Groovy · Java 25 · GORM/Hibernate · Spring Security resource
 server · Flyway · PostgreSQL.
 
 Shared behavior, endpoints, and environment variables are documented in
