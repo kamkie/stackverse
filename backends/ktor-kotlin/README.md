@@ -1,6 +1,6 @@
 # Backend - Ktor (Kotlin)
 
-Ktor 3.5 · Kotlin 2.4 · Java 25 · Netty · JDBC/HikariCP · Flyway · PostgreSQL.
+Ktor 3.6 · Kotlin 2.5 · Java 25 · Netty · JDBC/HikariCP · Flyway · PostgreSQL.
 
 Shared behavior (endpoints, env vars, rules) is documented in
 [backends/README.md](../README.md) and [docs/SPEC.md](../../docs/SPEC.md) - this file

@@ -1,5 +1,5 @@
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
     application
     jacoco
@@ -32,9 +32,9 @@ dependencies {
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
     implementation("com.zaxxer:HikariCP:7.1.0")
     implementation("org.postgresql:postgresql:42.7.15")
-    implementation("org.flywaydb:flyway-core:13.13.0")
-    implementation("org.flywaydb:flyway-database-postgresql:13.13.0")
-    implementation("com.nimbusds:nimbus-jose-jwt:10.11")
+    implementation("org.flywaydb:flyway-core:13.14.0")
+    implementation("org.flywaydb:flyway-database-postgresql:13.14.0")
+    implementation("com.nimbusds:nimbus-jose-jwt:10.11.1")
     implementation("ch.qos.logback:logback-classic:1.6.8")
     implementation("net.logstash.logback:logstash-logback-encoder:9.0")
 

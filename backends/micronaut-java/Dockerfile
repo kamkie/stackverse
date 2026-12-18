@@ -4,13 +4,15 @@
 
 FROM eclipse-temurin:25-jdk-alpine AS build
 WORKDIR /build
-# wrapper + build scripts first so the dependency layer caches across source changes
+# Cache the Gradle distribution independently of application changes.
 COPY backends/micronaut-java/gradlew ./
 COPY backends/micronaut-java/gradle gradle
+RUN sh gradlew --version
 COPY backends/micronaut-java/settings.gradle.kts backends/micronaut-java/build.gradle.kts ./
-RUN sh gradlew dependencies --no-daemon --quiet
 COPY backends/micronaut-java/src src
-RUN sh gradlew installDist --no-daemon
+# Resolve only the configurations needed to package the application.
+RUN --mount=type=cache,id=stackverse-micronaut-java-modules,target=/root/.gradle/caches/modules-2,sharing=locked \
+    sh gradlew installDist --no-daemon
 
 FROM eclipse-temurin:25-jre-alpine
 RUN addgroup -S app && adduser -S app -G app
