@@ -5,6 +5,11 @@ Java 25. Route contract, cookie rules, and the login sequence live in
 [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md); shared env vars in
 [gateways/README.md](../README.md).
 
+The [CodeQL workflow](../../.github/workflows/codeql.yml) compiles this gateway
+for Java/Kotlin analysis. CodeQL CLI 2.27.7 supports Kotlin versions below
+2.4.30, so the JVM and Spring plugins stay together on 2.4.21 until the
+extractor supports Kotlin 2.5.
+
 ## How it maps to the contract
 
 | Contract | Here |
