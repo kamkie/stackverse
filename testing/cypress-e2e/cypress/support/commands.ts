@@ -20,10 +20,18 @@ Cypress.Commands.add("loginAs", (role: StackverseRole) => {
     [role, Cypress.config("baseUrl")],
     () => {
       cy.visit("/auth/login");
-      cy.origin(configuredKeycloakOrigin(), { args: { role } }, ({ role }) => {
-        cy.get("#username", { timeout: 20_000 }).should("be.visible").clear().type(role);
-        cy.get("#password").clear().type(role, { log: false });
-        cy.get("#kc-login").click();
+      cy.location("origin").then((origin) => {
+        if (origin === configuredKeycloakOrigin()) {
+          cy.get("#username", { timeout: 20_000 }).should("be.visible").clear().type(role);
+          cy.get("#password").clear().type(role, { log: false });
+          cy.get("#kc-login").click();
+        } else {
+          cy.origin(configuredKeycloakOrigin(), { args: { role } }, ({ role }) => {
+            cy.get("#username", { timeout: 20_000 }).should("be.visible").clear().type(role);
+            cy.get("#password").clear().type(role, { log: false });
+            cy.get("#kc-login").click();
+          });
+        }
       });
       cy.get(".sv-username", { timeout: 20_000 }).should("have.text", role);
     },
