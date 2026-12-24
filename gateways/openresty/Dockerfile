@@ -1,4 +1,4 @@
-FROM openresty/openresty:1.31.8.1-0-bookworm-fat
+FROM openresty/openresty:1.31.9.1-2-bookworm-fat
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends gettext-base ca-certificates lua-busted lua-check \
