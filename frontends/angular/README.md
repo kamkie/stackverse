@@ -118,3 +118,10 @@ Keep Vitest and its coverage provider on v4 while using `@angular/build`
 v5 trial on builder 22.0.5 passed 105 tests locally, but falls outside the supported peer
 range. Revisit when the Angular builder supports v5; upgrade the runner and
 coverage provider together and validate `yarn build` and `yarn test --coverage`.
+
+## TypeScript compatibility
+
+Dependabot holds TypeScript major updates because Angular's compiler and
+`typescript-eslint` currently require TypeScript 6 and reject TypeScript 7.
+Revisit when both toolchains support TypeScript 7; upgrade the matching Angular
+packages together and validate lint, build, and coverage tests.
