@@ -177,8 +177,12 @@ export class AdminReportsPage {
     try {
       await waitForNoVisibleMatch(this.driver, By.xpath(`//tr[contains(normalize-space(.), ${xpathLiteral(comment)})]`));
     } catch (error) {
-      const responses = await this.driver.executeScript("return window.__seleniumResponses");
-      throw new Error(`Report action did not leave the queue. HTTP responses: ${JSON.stringify(responses)}`, { cause: error });
+      const responses = await this.driver.executeScript(`
+        return performance.getEntriesByType("resource")
+          .filter((entry) => entry.name.includes("/api/v1/admin/reports"))
+          .map((entry) => ({ url: entry.name, status: entry.responseStatus, type: entry.initiatorType }));
+      `);
+      throw new Error(`Report action did not leave the queue. Report requests: ${JSON.stringify(responses)}`, { cause: error });
     }
   }
 }
