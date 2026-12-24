@@ -12,6 +12,6 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "cypress": "^15.18.1",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   }
 }
