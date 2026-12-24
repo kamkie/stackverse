@@ -77,7 +77,7 @@ export async function visibleElement(
       }
     }
     return false;
-  }, timeoutMs) as WebElement;
+  }, timeoutMs, `Timed out waiting for visible element: ${locator}`) as WebElement;
 }
 
 export async function visibleElements(
@@ -184,7 +184,11 @@ export async function waitForNoVisibleMatch(
   locator: Locator,
   timeoutMs = DEFAULT_TIMEOUT_MS,
 ): Promise<void> {
-  await driver.wait(async () => (await visibleElements(driver, locator)).length === 0, timeoutMs);
+  await driver.wait(
+    async () => (await visibleElements(driver, locator)).length === 0,
+    timeoutMs,
+    `Timed out waiting for no visible match: ${locator}`,
+  );
 }
 
 export async function waitForDialog(driver: WebDriver): Promise<WebElement> {
