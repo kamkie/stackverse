@@ -177,7 +177,8 @@ export class AdminReportsPage {
         return response;
       };
     `);
-    await clickButton(this.driver, row, "Action");
+    const action = await visibleElement(this.driver, row, By.xpath(".//button[normalize-space(.)='Action']"));
+    await this.driver.actions().move({ origin: action }).click().perform();
     try {
       await waitForNoVisibleMatch(this.driver, By.xpath(`//tr[contains(normalize-space(.), ${xpathLiteral(comment)})]`));
     } catch (error) {
