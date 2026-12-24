@@ -167,6 +167,10 @@ export class AdminReportsPage {
     await this.driver.executeScript(`
       const original = window.fetch;
       window.__seleniumResponses = [];
+      window.__seleniumEvents = [];
+      document.addEventListener("click", (event) => window.__seleniumEvents.push({ kind: "click", target: event.target?.outerHTML?.slice(0, 600) }), true);
+      window.addEventListener("error", (event) => window.__seleniumEvents.push({ kind: "error", message: event.message }));
+      window.addEventListener("unhandledrejection", (event) => window.__seleniumEvents.push({ kind: "rejection", message: String(event.reason) }));
       window.fetch = async (...args) => {
         const response = await original(...args);
         window.__seleniumResponses.push({ url: response.url, status: response.status });
@@ -182,7 +186,8 @@ export class AdminReportsPage {
           .filter((entry) => entry.name.includes("/api/v1/admin/reports"))
           .map((entry) => ({ url: entry.name, status: entry.responseStatus, type: entry.initiatorType }));
       `);
-      throw new Error(`Report action did not leave the queue. Report requests: ${JSON.stringify(responses)}`, { cause: error });
+      const events = await this.driver.executeScript("return window.__seleniumEvents");
+      throw new Error(`Report action did not leave the queue. Requests: ${JSON.stringify(responses)} Events: ${JSON.stringify(events)}`, { cause: error });
     }
   }
 }
