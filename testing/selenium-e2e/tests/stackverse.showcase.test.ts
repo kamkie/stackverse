@@ -144,7 +144,21 @@ test("diagnostic: separate mouse and keyboard report actions", { timeout: 240_00
     await app.login("demo");
     for (const item of cases) {
       await bookmarks.open();
+      if (item.mode === "control") {
+        const before = await driver.executeScript(`
+          window.__svPositiveEvents = [];
+          for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"]) {
+            document.addEventListener(type, (event) => window.__svPositiveEvents.push({type, target:event.target?.outerHTML?.slice(0,400), trusted:event.isTrusted}), true);
+          }
+          return {url:location.href, timeOrigin:performance.timeOrigin, hasFocus:document.hasFocus(), visibilityState:document.visibilityState, active:document.activeElement?.outerHTML?.slice(0,400)};
+        `);
+        console.log("DIAG_POSITIVE_BEFORE", JSON.stringify(before));
+      }
       await bookmarks.addBookmark({ url: `https://example.com/selenium/diagnostic/${item.mode}/${marker}`, title: item.title, visibility: "public" });
+      if (item.mode === "control") {
+        const after = await driver.executeScript(`return {url:location.href, timeOrigin:performance.timeOrigin, hasFocus:document.hasFocus(), visibilityState:document.visibilityState, active:document.activeElement?.outerHTML?.slice(0,400), events:window.__svPositiveEvents}`);
+        console.log("DIAG_POSITIVE_AFTER", JSON.stringify(after));
+      }
       await feed.open();
       await feed.reportBookmark(item.title, item.comment);
     }
@@ -171,7 +185,7 @@ test("diagnostic: separate mouse and keyboard report actions", { timeout: 240_00
         if (!focused) { failures.push("keyboard: could not focus target by Tab"); continue; }
       }
       const snapshot = async () => driver.executeScript(`
-        return { url: location.href, timeOrigin: performance.timeOrigin,
+        return { url: location.href, timeOrigin: performance.timeOrigin, hasFocus:document.hasFocus(), visibilityState:document.visibilityState,
           active: document.activeElement?.outerHTML?.slice(0, 400), events: window.__svEvents,
           resources: performance.getEntriesByType("resource").filter((e) => e.name.includes("/api/v1/admin/reports")).map((e) => ({url:e.name,status:e.responseStatus,type:e.initiatorType})) };
       `);
