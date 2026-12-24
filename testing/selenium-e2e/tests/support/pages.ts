@@ -164,31 +164,52 @@ export class AdminReportsPage {
 
   async actionReport(comment: string): Promise<void> {
     const row = await rowContaining(this.driver, comment);
-    await this.driver.executeScript(`
-      const original = window.fetch;
-      window.__seleniumResponses = [];
-      window.__seleniumEvents = [];
-      document.addEventListener("click", (event) => window.__seleniumEvents.push({ kind: "click", target: event.target?.outerHTML?.slice(0, 600) }), true);
-      window.addEventListener("error", (event) => window.__seleniumEvents.push({ kind: "error", message: event.message }));
-      window.addEventListener("unhandledrejection", (event) => window.__seleniumEvents.push({ kind: "rejection", message: String(event.reason) }));
-      window.fetch = async (...args) => {
-        const response = await original(...args);
-        window.__seleniumResponses.push({ url: response.url, status: response.status });
-        return response;
-      };
-    `);
     const action = await visibleElement(this.driver, row, By.xpath(".//button[normalize-space(.)='Action']"));
-    await this.driver.actions().move({ origin: action }).click().perform();
+    await this.driver.executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'center'})", action);
+    const before = await this.driver.executeScript(`
+      const button = arguments[0];
+      const rect = button.getBoundingClientRect();
+      const x = Math.max(0, Math.min(innerWidth - 1, rect.left + rect.width / 2));
+      const y = Math.max(0, Math.min(innerHeight - 1, rect.top + rect.height / 2));
+      const hit = document.elementFromPoint(x, y);
+      window.__seleniumEvents = [];
+      for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"]) {
+        document.addEventListener(type, (event) => window.__seleniumEvents.push({
+          type, target: event.target?.outerHTML?.slice(0, 500), trusted: event.isTrusted,
+        }), true);
+      }
+      const originalFetch = window.fetch;
+      window.__seleniumRequests = [];
+      window.fetch = async (...args) => {
+        try {
+          const response = await originalFetch(...args);
+          window.__seleniumRequests.push({ url: response.url, status: response.status });
+          return response;
+        } catch (error) {
+          window.__seleniumRequests.push({ error: String(error) });
+          throw error;
+        }
+      };
+      const style = getComputedStyle(button);
+      return { button: button.outerHTML, rect: {x: rect.x, y: rect.y, width: rect.width, height: rect.height},
+        viewport: {width: innerWidth, height: innerHeight}, point: {x, y},
+        hit: hit?.outerHTML?.slice(0, 1000), disabled: button.disabled,
+        style: {display: style.display, visibility: style.visibility, pointerEvents: style.pointerEvents},
+        row: button.closest("tr")?.outerHTML?.slice(0, 1500) };
+    `, action);
+    console.log("SELENIUM_ACTION_BEFORE", JSON.stringify(before));
+    console.log("SELENIUM_ACTION_STATE", JSON.stringify({ displayed: await action.isDisplayed(), enabled: await action.isEnabled() }));
+    await clickElement(this.driver, action);
     try {
       await waitForNoVisibleMatch(this.driver, By.xpath(`//tr[contains(normalize-space(.), ${xpathLiteral(comment)})]`));
-    } catch (error) {
-      const responses = await this.driver.executeScript(`
-        return performance.getEntriesByType("resource")
-          .filter((entry) => entry.name.includes("/api/v1/admin/reports"))
-          .map((entry) => ({ url: entry.name, status: entry.responseStatus, type: entry.initiatorType }));
+    } finally {
+      const after = await this.driver.executeScript(`
+        return { events: window.__seleniumEvents, requests: window.__seleniumRequests,
+          resources: performance.getEntriesByType("resource").filter((entry) => entry.name.includes("/api/v1/admin/reports"))
+            .map((entry) => ({url: entry.name, status: entry.responseStatus, type: entry.initiatorType})),
+          body: document.body.innerText.slice(0, 4000) };
       `);
-      const events = await this.driver.executeScript("return window.__seleniumEvents");
-      throw new Error(`Report action did not leave the queue. Requests: ${JSON.stringify(responses)} Events: ${JSON.stringify(events)}`, { cause: error });
+      console.log("SELENIUM_ACTION_AFTER", JSON.stringify(after));
     }
   }
 }
