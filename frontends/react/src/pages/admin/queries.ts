@@ -21,7 +21,9 @@ export type AdminStats = components["schemas"]["AdminStats"];
 // predate a completed mutation. Discard it before requesting fresh data.
 async function refreshAfterMutation(client: QueryClient, queryKey: QueryKey) {
   await client.cancelQueries({ queryKey });
-  await client.invalidateQueries({ queryKey });
+  // A successful write must not wait for the network refetch before its UI
+  // callback can close the original dialog and report success.
+  void client.invalidateQueries({ queryKey });
 }
 
 export function useAdminStats() {
