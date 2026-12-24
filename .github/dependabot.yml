@@ -127,6 +127,7 @@ updates:
       npm-minor:
         update-types: [minor, patch]
   # These builders are held on Vitest 4; component READMEs document the blockers.
+  # TypeScript 7 awaits Angular toolchain support and Solid PnP typechecking.
   - package-ecosystem: npm
     directories:
       - /frontends/angular
@@ -140,6 +141,8 @@ updates:
       npm-minor:
         update-types: [minor, patch]
     ignore:
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
       - dependency-name: vitest
         update-types: ['version-update:semver-major']
       - dependency-name: '@vitest/*'
