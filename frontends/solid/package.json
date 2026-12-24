@@ -13,8 +13,8 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
-    "@solidjs/web": "2.0.5",
-    "solid-js": "2.0.5"
+    "@solidjs/web": "2.0.6",
+    "solid-js": "2.0.6"
   },
   "devDependencies": {
     "@solidjs/testing-library": "1.0.0-rc.2",
