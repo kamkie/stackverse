@@ -1,1 +1,1 @@
-schemathesis==4.36.0
+schemathesis==4.36.4

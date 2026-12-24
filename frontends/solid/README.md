@@ -111,3 +111,11 @@ TypeScript build: `config.d.ts` references missing `@vitest/expect`, and
 `plugin.d.*.d.ts` imports an unexported `MarkOptions` from `vitest/browser`.
 Revisit when those declarations are fixed; retain strict library checking
 and validate the build and coverage rather than adding shims or suppressions.
+
+## TypeScript compatibility
+
+Dependabot holds TypeScript major updates because the native TypeScript 7
+compiler cannot currently resolve the Yarn PnP dependency graph: the build's
+typecheck fails to find `vite/client` and `vitest/globals`. Revisit when native
+PnP resolution is supported and validate the actual `yarn build` typecheck and
+coverage tests without weakening the existing checks.
