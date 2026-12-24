@@ -1,4 +1,4 @@
-FROM rust:1.100.0-trixie AS build
+FROM rust:1.100.1-trixie AS build
 RUN apt-get update && apt-get install -y --no-install-recommends cmake && rm -rf /var/lib/apt/lists/*
 WORKDIR /build
 COPY Cargo.toml Cargo.lock ./
