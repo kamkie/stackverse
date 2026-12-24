@@ -159,6 +159,9 @@ export class AdminReportsPage {
 
   async open(): Promise<void> {
     await this.driver.get(`${STACKVERSE_URL}/admin/reports`);
+    // Re-activate the real browser window after the cross-user login flow.
+    await this.driver.switchTo().window(await this.driver.getWindowHandle());
+    assert.equal(await this.driver.executeScript("return document.hasFocus()"), true, "moderation window must have focus");
     await visibleElement(this.driver, this.driver, By.css(".sv-page-title"));
   }
 
