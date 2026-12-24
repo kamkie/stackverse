@@ -8,10 +8,10 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "@types/selenium-webdriver": "^4.35.7",
-    "selenium-webdriver": "^4.54.0",
-    "tsx": "^4.23.15",
+    "selenium-webdriver": "^4.55.0",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3"
   }
 }
