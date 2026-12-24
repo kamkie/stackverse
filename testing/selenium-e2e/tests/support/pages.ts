@@ -164,8 +164,22 @@ export class AdminReportsPage {
 
   async actionReport(comment: string): Promise<void> {
     const row = await rowContaining(this.driver, comment);
+    await this.driver.executeScript(`
+      const original = window.fetch;
+      window.__seleniumResponses = [];
+      window.fetch = async (...args) => {
+        const response = await original(...args);
+        window.__seleniumResponses.push({ url: response.url, status: response.status });
+        return response;
+      };
+    `);
     await clickButton(this.driver, row, "Action");
-    await waitForNoVisibleMatch(this.driver, By.xpath(`//tr[contains(normalize-space(.), ${xpathLiteral(comment)})]`));
+    try {
+      await waitForNoVisibleMatch(this.driver, By.xpath(`//tr[contains(normalize-space(.), ${xpathLiteral(comment)})]`));
+    } catch (error) {
+      const responses = await this.driver.executeScript("return window.__seleniumResponses");
+      throw new Error(`Report action did not leave the queue. HTTP responses: ${JSON.stringify(responses)}`, { cause: error });
+    }
   }
 }
 
