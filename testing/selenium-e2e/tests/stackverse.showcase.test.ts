@@ -1,3 +1,5 @@
+import assert from "node:assert/strict";
+import { By, Key } from "selenium-webdriver";
 import { test } from "node:test";
 import {
   AdminMessagesPage,
@@ -12,6 +14,11 @@ import {
   saveScreenshot,
   uid,
   type WebDriver,
+  rowContaining,
+  visibleElement,
+  clickElement,
+  waitForNoVisibleMatch,
+  xpathLiteral,
 } from "./support/webdriver";
 
 const TEST_TIMEOUT_MS = 120_000;
@@ -118,6 +125,75 @@ test("moderators can action an open report and hide the public bookmark", { time
     await reports.actionReport(comment);
     await feed.open();
     await feed.expectBookmarkAbsent(title);
+  });
+});
+
+test("diagnostic: separate mouse and keyboard report actions", { timeout: 240_000 }, async () => {
+  await withDriver("moderation-input-diagnostic", async (driver) => {
+    const marker = uid();
+    const app = new App(driver);
+    const bookmarks = new BookmarksPage(driver);
+    const feed = new FeedPage(driver);
+    const reports = new AdminReportsPage(driver);
+    const cases = ["control", "mouse", "keyboard"].map((mode) => ({
+      mode,
+      title: `selenium diagnostic ${mode} ${marker}`,
+      comment: `selenium diagnostic report ${mode} ${marker}`,
+    }));
+    const failures: string[] = [];
+    await app.login("demo");
+    for (const item of cases) {
+      await bookmarks.open();
+      await bookmarks.addBookmark({ url: `https://example.com/selenium/diagnostic/${item.mode}/${marker}`, title: item.title, visibility: "public" });
+      await feed.open();
+      await feed.reportBookmark(item.title, item.comment);
+    }
+    await app.logout();
+    await app.login("moderator");
+    for (const item of cases) {
+      await reports.open();
+      const row = await rowContaining(driver, item.comment);
+      const label = item.mode === "control" ? "Dismiss" : "Action";
+      const button = await visibleElement(driver, row, By.xpath(`.//button[normalize-space(.)=${xpathLiteral(label)}]`));
+      await driver.executeScript(`
+        window.__svEvents = [];
+        for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "click", "keydown", "keyup"]) {
+          document.addEventListener(type, (event) => window.__svEvents.push({type, target: event.target?.outerHTML?.slice(0, 400), key: event.key, trusted: event.isTrusted}), true);
+        }
+      `);
+      if (item.mode === "keyboard") {
+        let focused = false;
+        for (let n = 0; n < 100; n++) {
+          if (await driver.executeScript("return document.activeElement === arguments[0]", button)) { focused = true; break; }
+          await driver.actions().sendKeys(Key.TAB).perform();
+        }
+        console.log("DIAG_KEYBOARD_FOCUS", JSON.stringify({focused}));
+        if (!focused) { failures.push("keyboard: could not focus target by Tab"); continue; }
+      }
+      const snapshot = async () => driver.executeScript(`
+        return { url: location.href, timeOrigin: performance.timeOrigin,
+          active: document.activeElement?.outerHTML?.slice(0, 400), events: window.__svEvents,
+          resources: performance.getEntriesByType("resource").filter((e) => e.name.includes("/api/v1/admin/reports")).map((e) => ({url:e.name,status:e.responseStatus,type:e.initiatorType})) };
+      `);
+      console.log("DIAG_BEFORE", item.mode, JSON.stringify(await snapshot()));
+      if (item.mode === "keyboard") await driver.actions().sendKeys(Key.ENTER).perform();
+      else await clickElement(driver, button);
+      console.log("DIAG_IMMEDIATE", item.mode, JSON.stringify(await snapshot()));
+      try {
+        await waitForNoVisibleMatch(driver, By.xpath(`//tr[contains(normalize-space(.), ${xpathLiteral(item.comment)})]`));
+        console.log("DIAG_OPEN_REMOVED", item.mode, true);
+      } catch (error) {
+        failures.push(`${item.mode}: report remained in Open: ${String(error)}`);
+        console.log("DIAG_OPEN_REMOVED", item.mode, false);
+      }
+      console.log("DIAG_AFTER_WAIT", item.mode, JSON.stringify(await snapshot()));
+      if (item.mode !== "control") {
+        await feed.open();
+        try { await feed.expectBookmarkAbsent(item.title); console.log("DIAG_HIDDEN", item.mode, true); }
+        catch (error) { failures.push(`${item.mode}: bookmark still visible: ${String(error)}`); console.log("DIAG_HIDDEN", item.mode, false); }
+      }
+    }
+    assert.deepEqual(failures, [], failures.join("; "));
   });
 });
 
