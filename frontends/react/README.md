@@ -32,6 +32,13 @@ PnP-specific bugs will no longer be actively worked on") — everything works
 today (dev, build, vitest); if a future Vite breaks PnP, switch
 `.yarnrc.yml` to `nodeLinker: node-modules`.
 
+## Administrative data refresh
+
+After a message, user-status or report mutation succeeds, matching in-flight
+queries are cancelled before they are invalidated and refetched. This keeps an
+initial response started before the write from restoring stale list contents;
+report actions also refresh affected bookmark queries.
+
 ## Dev action log
 
 In dev the browser console is mirrored to the dev server (`[browser]` lines in

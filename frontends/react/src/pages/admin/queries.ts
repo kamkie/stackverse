@@ -1,4 +1,10 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type QueryClient,
+  type QueryKey,
+} from "@tanstack/react-query";
 import { api, unwrap } from "../../api/client";
 import type { components, operations } from "../../api/schema";
 import { useI18n } from "../../i18n/I18nContext";
@@ -10,6 +16,13 @@ export type AuditEntry = components["schemas"]["AuditEntry"];
 export type Message = components["schemas"]["Message"];
 export type MessageInput = components["schemas"]["MessageInput"];
 export type AdminStats = components["schemas"]["AdminStats"];
+
+// An invalidation can reuse an initial in-flight query, whose response may
+// predate a completed mutation. Discard it before requesting fresh data.
+async function refreshAfterMutation(client: QueryClient, queryKey: QueryKey) {
+  await client.cancelQueries({ queryKey });
+  await client.invalidateQueries({ queryKey });
+}
 
 export function useAdminStats() {
   return useQuery({
@@ -48,9 +61,11 @@ export function useResolveReport() {
           body: { resolution, ...(note ? { note } : {}) },
         }),
       ),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ["admin"] });
-      void queryClient.invalidateQueries({ queryKey: ["bookmarks"] });
+    onSuccess: async () => {
+      await Promise.all([
+        refreshAfterMutation(queryClient, ["admin"]),
+        refreshAfterMutation(queryClient, ["bookmarks"]),
+      ]);
     },
   });
 }
@@ -85,8 +100,7 @@ export function useSetUserStatus() {
           body: { status, ...(reason !== undefined ? { reason } : {}) },
         }),
       ),
-    onSuccess: () =>
-      void queryClient.invalidateQueries({ queryKey: ["admin", "users"] }),
+    onSuccess: () => refreshAfterMutation(queryClient, ["admin", "users"]),
   });
 }
 
@@ -115,11 +129,11 @@ export function useMessages(query: MessagesQuery) {
 function useInvalidateMessages() {
   const queryClient = useQueryClient();
   const { refresh } = useI18n();
-  return () => {
-    void queryClient.invalidateQueries({ queryKey: ["admin", "messages"] });
+  return async () => {
     // Message writes change the served bundle; revalidate it so visible UI
     // text updates without a language switch (unchanged bundles cost a 304).
     refresh();
+    await refreshAfterMutation(queryClient, ["admin", "messages"]);
   };
 }
 

@@ -2,10 +2,12 @@
 // toast feedback, the language pickers are constrained selects, the toolbar
 // searches by substring over key and text, and a zero-match filter shows an
 // empty state instead of a header-only table.
-import { screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { HttpResponse, http } from "msw";
 import { describe, expect, it } from "vitest";
 import { MOCK_USERS, setCurrentUser } from "../mocks/state";
+import { server } from "./setup";
 import { renderApp } from "./utils";
 
 describe("admin messages page", () => {
@@ -46,6 +48,86 @@ describe("admin messages page", () => {
         screen.getAllByText("error.account.blocked", { selector: ".sv-cell-mono" }),
       ).toHaveLength(1),
     );
+  });
+
+  it("removes a deleted message when the first filtered read overlaps the delete", async () => {
+    setCurrentUser(MOCK_USERS.admin);
+    let firstFilteredStarted!: () => void;
+    let releaseStale!: () => void;
+    const filteredStarted = new Promise<void>((resolve) => {
+      firstFilteredStarted = resolve;
+    });
+    const staleMayFinish = new Promise<void>((resolve) => {
+      releaseStale = resolve;
+    });
+    const item = {
+      id: "race-message",
+      key: "race.key",
+      language: "en",
+      text: "old",
+    };
+    let filteredReads = 0;
+    server.use(
+      http.get("/api/v1/messages", async ({ request }) => {
+        const filtered =
+          new URL(request.url).searchParams.get("q") === "race.key";
+        if (!filtered)
+          return HttpResponse.json({
+            items: [item],
+            page: 0,
+            totalPages: 1,
+            totalElements: 1,
+          });
+        filteredReads += 1;
+        if (filteredReads === 1) {
+          firstFilteredStarted();
+          await staleMayFinish;
+          return HttpResponse.json({
+            items: [item],
+            page: 0,
+            totalPages: 1,
+            totalElements: 1,
+          });
+        }
+        return HttpResponse.json({
+          items: [],
+          page: 0,
+          totalPages: 0,
+          totalElements: 0,
+        });
+      }),
+      http.delete("/api/v1/messages/:id", async () => {
+        await filteredStarted;
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    const user = userEvent.setup();
+    renderApp("/admin/messages");
+    try {
+      const row = (
+        await screen.findByText("race.key", { selector: ".sv-cell-mono" })
+      ).closest("tr");
+      expect(row).not.toBeNull();
+      fireEvent.change(screen.getByLabelText("Search key and text..."), {
+        target: { value: "race.key" },
+      });
+      await user.click(
+        within(row as HTMLElement).getByRole("button", { name: "Delete" }),
+      );
+      const dialog = await screen.findByRole("dialog");
+      await user.click(within(dialog).getByRole("button", { name: "Delete" }));
+      await screen.findByText("Message deleted.");
+      releaseStale();
+      expect(
+        await screen.findByText("No messages match the current filters."),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByText("race.key", { selector: ".sv-cell-mono" }),
+      ).not.toBeInTheDocument();
+      expect(filteredReads).toBeGreaterThanOrEqual(2);
+    } finally {
+      releaseStale();
+    }
   });
 
   it("shows a toast after creating a message and closes the dialog", async () => {
