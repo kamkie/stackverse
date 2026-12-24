@@ -16,6 +16,8 @@ function configuredKeycloakOrigin(): string {
 }
 
 Cypress.Commands.add("loginAs", (role: StackverseRole) => {
+  // Establish the gateway as the primary origin before session setup.
+  cy.visit("/feed");
   cy.session(
     [role, Cypress.config("baseUrl")],
     () => {
