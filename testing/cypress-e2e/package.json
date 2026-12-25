@@ -10,9 +10,11 @@
     "verify": "cypress verify"
   },
   "devDependencies": {
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
     "@types/node": "^26.6.12",
     "@yarnpkg/pnpify": "^4.1.8",
-    "cypress": "^15.18.1",
+    "cypress": "^16.7.0",
+    "esbuild": "^0.28.2",
     "typescript": "^7.1.2"
   }
 }
