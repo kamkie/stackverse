@@ -5,11 +5,13 @@
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "typecheck": "node ../tools/typecheck-pnp.cjs"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.6",
-    "typescript": "^7.0.2"
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@yarnpkg/pnpify": "^4.1.8",
+    "typescript": "^7.1.2"
   }
 }
