@@ -72,7 +72,7 @@
   --sv-color-text-faint: #636d7b;
 
   --sv-color-primary: #215bdd;          /* actions, links, active nav  */
-  --sv-color-primary-hover: #1d4fd7;
+  --sv-color-primary-hover: #1a48c4;
   --sv-color-primary-contrast: #ffffff;
   --sv-color-primary-soft: #dbe7fe;     /* selected chips, active rows */
 
@@ -116,7 +116,7 @@
     --sv-color-text-faint: #8b97a7;
 
     --sv-color-primary: #6b9bfa;
-    --sv-color-primary-hover: #79a2f2;
+    --sv-color-primary-hover: #8fb4fc;
     --sv-color-primary-contrast: #0d1420;
     --sv-color-primary-soft: #1e3a8a66;
 
@@ -161,7 +161,7 @@
   --sv-color-text-faint: #8b97a7;
 
   --sv-color-primary: #6b9bfa;
-  --sv-color-primary-hover: #79a2f2;
+  --sv-color-primary-hover: #8fb4fc;
   --sv-color-primary-contrast: #0d1420;
   --sv-color-primary-soft: #1e3a8a66;
 
