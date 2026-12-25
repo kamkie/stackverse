@@ -36,6 +36,12 @@ export function xpathLiteral(value: string): string {
 
 export async function createDriver(): Promise<WebDriver> {
   const options = new chrome.Options()
+    // Keep Chrome's password UI from taking focus after a Keycloak login.
+    .setUserPreferences({
+      credentials_enable_service: false,
+      "profile.password_manager_enabled": false,
+      "profile.password_manager_leak_detection": false,
+    })
     .addArguments("--window-size=1440,1100")
     .addArguments("--lang=en-US");
 

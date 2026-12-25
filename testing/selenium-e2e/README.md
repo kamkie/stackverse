@@ -61,6 +61,8 @@ yarn test
 
 The default browser is Chrome in headless mode. Selenium Manager resolves the
 matching driver, so a local Chrome/Chromium install is the main prerequisite.
+The test Chrome profile disables password saving and leak prompts so the
+browser keeps focus on the page when switching accounts through Keycloak.
 
 Useful environment variables:
 

@@ -50,7 +50,12 @@ Defaults:
 
 Set `STACKVERSE_URL` when the gateway is elsewhere. Set
 `KEYCLOAK_ORIGIN` when that gateway redirects to a non-default Keycloak
-origin; Cypress needs the IdP origin for `cy.origin()`.
+origin. Cypress 16 passes this public URL to `cy.origin()` through
+`Cypress.expose()`.
+
+Run `yarn typecheck` to check the configuration, support files and specs with
+TypeScript 7.1. Cypress bundles the browser code with esbuild because its
+default Webpack loader uses the older TypeScript compiler API.
 
 For interactive debugging:
 

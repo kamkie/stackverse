@@ -494,6 +494,10 @@ a:hover {
   font-weight: var(--sv-weight-normal);
 }
 
+.sv-tag.is-active .sv-tag-count {
+  color: inherit;
+}
+
 /* ---- Badges ------------------------------------------------------------------ */
 
 .sv-badge {

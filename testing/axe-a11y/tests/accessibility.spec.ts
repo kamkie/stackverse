@@ -30,12 +30,19 @@ test.describe("authenticated user pages", () => {
       bookmarkId = await createBookmark(page, {
         url: `https://example.com/axe/bookmarks/${marker}`,
         title: `axe private ${marker}`,
+        tags: [marker],
         visibility: "private",
       });
       await page.reload();
 
       await expect(page.locator(".sv-bookmark").filter({ hasText: `axe private ${marker}` })).toHaveCount(1);
       await expectNoAxeViolations(page, testInfo, "my bookmarks");
+
+      const tag = page.locator(".sv-sidebar .sv-tag").filter({ hasText: marker });
+      await tag.click();
+      await expect(tag).toHaveClass(/\bis-active\b/);
+      await expect(tag.locator(".sv-tag-count")).toHaveText("1");
+      await expectNoAxeViolations(page, testInfo, "selected tag");
     } finally {
       if (bookmarkId) {
         await apiMutate(page, "DELETE", `/api/v1/bookmarks/${bookmarkId}`);

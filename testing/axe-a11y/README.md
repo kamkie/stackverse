@@ -10,7 +10,7 @@ real Keycloak login flow for `demo`, `moderator`, and `admin`, and never read or
 inject browser tokens. The suite currently scans:
 
 - anonymous public feed with a visible public bookmark
-- authenticated **My bookmarks** with a visible private bookmark
+- authenticated **My bookmarks** before and after selecting a private bookmark's tag
 - authenticated report dialog
 - moderator admin dashboard
 - admin messages screen

@@ -41,6 +41,9 @@ jobs:
       - name: Install dependencies
         working-directory: testing/cypress-e2e
         run: yarn install --immutable
+      - name: Typecheck suite
+        working-directory: testing/cypress-e2e
+        run: yarn typecheck
       - name: Install Cypress binary
         working-directory: testing/cypress-e2e
         run: yarn cypress install

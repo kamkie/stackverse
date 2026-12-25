@@ -4,6 +4,19 @@ This directory is for optional suites that compare testing tools against the
 same Stackverse product. They are first-class examples, but they are not the
 canonical acceptance gates.
 
+## TypeScript checks
+
+In `conformance/`, `e2e/`, `testing/axe-a11y/`, `testing/cypress-e2e/` and
+`testing/selenium-e2e/`, run `yarn install --immutable` then `yarn typecheck`.
+These checks use the suite's own TypeScript 7.1 compiler and `tsconfig.json`.
+They run without a browser or a running stack.
+
+The native `tsc` executable looks for physical dependency directories and
+misses types in Yarn Plug'n'Play archives. [The test runner](../tools/typecheck-pnp.cjs)
+connects the TypeScript compiler's filesystem callbacks to Yarn PnPify.
+This keeps dependencies in the PnP cache and reports config, syntax and type
+errors without emitting JavaScript.
+
 ## Gates vs showcases
 
 | Suite | Purpose | Target | Gate status |

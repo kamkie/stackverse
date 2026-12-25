@@ -6,12 +6,15 @@
   "scripts": {
     "test": "cypress run",
     "test:open": "cypress open",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node ../../tools/typecheck-pnp.cjs",
     "verify": "cypress verify"
   },
   "devDependencies": {
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
     "@types/node": "^26.6.12",
-    "cypress": "^15.18.1",
-    "typescript": "^6.0.3"
+    "@yarnpkg/pnpify": "^4.1.8",
+    "cypress": "^16.7.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
   }
 }

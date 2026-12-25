@@ -32,9 +32,10 @@ implemented in many stacks. Read these before changing anything:
 
 - Work inside one implementation directory at a time; each has its own build and
   toolchain. Run builds/tests from that directory, not the repo root.
-- Yarn projects use Plug'n'Play and currently stay on TypeScript 6 (Qwik stays
-  on its documented TypeScript 5 line): TypeScript 7's native compiler cannot
-  resolve the PnP dependency graph. A TypeScript 7 upgrade is blocked until a
+- Application projects currently use TypeScript 6 (Qwik uses TypeScript 5).
+  The [TypeScript test suites](testing/README.md#typescript-checks) use
+  TypeScript 7.1 with Yarn PnP through the compiler API. The native CLI alone
+  cannot resolve the PnP graph. A TypeScript 7 upgrade is blocked until a
   module's actual typecheck succeeds under PnP, not merely until Yarn can install it.
 - Upgrade `vitest` and `@vitest/*` together: coverage providers require matching
   Vitest versions. Dependabot's `vitest` group precedes the general npm group

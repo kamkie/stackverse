@@ -1,3 +1,4 @@
+import createBundler from "@bahmutov/cypress-esbuild-preprocessor";
 import { defineConfig } from "cypress";
 
 const stackverseUrl = process.env["STACKVERSE_URL"] ?? "http://localhost:8000";
@@ -23,8 +24,10 @@ export default defineConfig({
     specPattern: "cypress/e2e/**/*.cy.ts",
     supportFile: "cypress/support/e2e.ts",
     testIsolation: true,
-    setupNodeEvents(_on, config) {
-      config.env["KEYCLOAK_ORIGIN"] = config.env["KEYCLOAK_ORIGIN"] ?? keycloakOrigin;
+    setupNodeEvents(on, config) {
+      on("file:preprocessor", createBundler({ sourcemap: "inline" }));
+      config.expose ??= {};
+      config.expose["KEYCLOAK_ORIGIN"] ??= config.env["KEYCLOAK_ORIGIN"] ?? keycloakOrigin;
       return config;
     },
   },

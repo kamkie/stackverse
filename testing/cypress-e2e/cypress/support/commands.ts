@@ -9,7 +9,7 @@ interface BookmarkSeed {
 }
 
 function configuredKeycloakOrigin(): string {
-  const value = Cypress.env("KEYCLOAK_ORIGIN");
+  const value = Cypress.expose("KEYCLOAK_ORIGIN");
   return typeof value === "string" && value.length > 0
     ? value
     : "http://localhost:8180";
