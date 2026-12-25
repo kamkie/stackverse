@@ -69,9 +69,9 @@
 
   --sv-color-text: #1c2430;
   --sv-color-text-muted: #5c6675;
-  --sv-color-text-faint: #8a93a1;
+  --sv-color-text-faint: #636d7b;
 
-  --sv-color-primary: #2563eb;          /* actions, links, active nav  */
+  --sv-color-primary: #215bdd;          /* actions, links, active nav  */
   --sv-color-primary-hover: #1d4fd7;
   --sv-color-primary-contrast: #ffffff;
   --sv-color-primary-soft: #dbe7fe;     /* selected chips, active rows */
@@ -87,10 +87,10 @@
   --sv-color-success: #15803d;
   --sv-color-success-soft: #dcfce7;
 
-  --sv-color-focus-ring: #2563eb66;
+  --sv-color-focus-ring: #215bdd66;
   --sv-color-backdrop: rgb(15 20 28 / 0.45);
 
-  --sv-color-chart-1: #2563eb;          /* primary series              */
+  --sv-color-chart-1: #215bdd;          /* primary series              */
   --sv-color-chart-2: #7c3aed;          /* secondary series            */
 }
 
@@ -113,9 +113,9 @@
 
     --sv-color-text: #e6eaf0;
     --sv-color-text-muted: #9aa5b4;
-    --sv-color-text-faint: #6b7686;
+    --sv-color-text-faint: #8b97a7;
 
-    --sv-color-primary: #5b8def;
+    --sv-color-primary: #6b9bfa;
     --sv-color-primary-hover: #79a2f2;
     --sv-color-primary-contrast: #0d1420;
     --sv-color-primary-soft: #1e3a8a66;
@@ -131,10 +131,10 @@
     --sv-color-success: #5dc98a;
     --sv-color-success-soft: #14532d55;
 
-    --sv-color-focus-ring: #5b8def77;
+    --sv-color-focus-ring: #6b9bfa77;
     --sv-color-backdrop: rgb(0 0 0 / 0.6);
 
-    --sv-color-chart-1: #5b8def;
+    --sv-color-chart-1: #6b9bfa;
     --sv-color-chart-2: #a78bfa;
   }
 }
@@ -158,9 +158,9 @@
 
   --sv-color-text: #e6eaf0;
   --sv-color-text-muted: #9aa5b4;
-  --sv-color-text-faint: #6b7686;
+  --sv-color-text-faint: #8b97a7;
 
-  --sv-color-primary: #5b8def;
+  --sv-color-primary: #6b9bfa;
   --sv-color-primary-hover: #79a2f2;
   --sv-color-primary-contrast: #0d1420;
   --sv-color-primary-soft: #1e3a8a66;
@@ -176,9 +176,9 @@
   --sv-color-success: #5dc98a;
   --sv-color-success-soft: #14532d55;
 
-  --sv-color-focus-ring: #5b8def77;
+  --sv-color-focus-ring: #6b9bfa77;
   --sv-color-backdrop: rgb(0 0 0 / 0.6);
 
-  --sv-color-chart-1: #5b8def;
+  --sv-color-chart-1: #6b9bfa;
   --sv-color-chart-2: #a78bfa;
 }
