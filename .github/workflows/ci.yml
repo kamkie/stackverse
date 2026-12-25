@@ -185,7 +185,7 @@ jobs:
                   name="${name%.yml}"
                   add_build_workflow frontend "$name"
                   ;;
-                .github/workflows/ci.yml)
+                .github/workflows/ci.yml|tools/typecheck-pnp.cjs)
                   all_backend_contract=1
                   all_frontend_contract=1
                   ;;
@@ -306,6 +306,9 @@ jobs:
       - name: Install dependencies
         working-directory: conformance
         run: yarn install --immutable
+      - name: Typecheck conformance suite
+        working-directory: conformance
+        run: yarn typecheck
       - name: Wait for the backend to be ready
         run: .github/scripts/wait-for-compose-service.sh backend http://localhost:8080/readyz 60 2
       - name: Run conformance suite
@@ -367,6 +370,9 @@ jobs:
       - name: Install dependencies
         working-directory: e2e
         run: yarn install --immutable
+      - name: Typecheck E2E suite
+        working-directory: e2e
+        run: yarn typecheck
       - name: Install Playwright browsers
         working-directory: e2e
         run: yarn playwright install --with-deps chromium
