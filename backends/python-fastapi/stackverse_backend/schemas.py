@@ -4,7 +4,7 @@ from datetime import date, datetime
 from typing import Annotated, ClassVar, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, JsonValue, PlainSerializer, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, JsonValue, PlainSerializer, model_validator
 
 from .time import iso_datetime
 
@@ -52,6 +52,10 @@ def problem_responses(*status_codes: int) -> dict[int, dict[str, object]]:
         for status in status_codes
     }
 
+
+# CPython 3.16 makes UUID.int and UUID.is_safe read-only. Construct UUIDs
+# before pydantic-core's string conversion tries to set those attributes.
+ContractUUID = Annotated[UUID, BeforeValidator(lambda value: UUID(value) if isinstance(value, str) else value)]
 
 ContractDateTime = Annotated[
     datetime,
@@ -183,7 +187,7 @@ class UserStatusInput(ContractModel):
 
 
 class Bookmark(ContractModel):
-    id: UUID
+    id: ContractUUID
     url: str
     title: str
     notes: str | None = None
@@ -209,8 +213,8 @@ class BookmarkCursorPage(ContractModel):
 
 
 class Report(ContractModel):
-    id: UUID
-    bookmark_id: UUID
+    id: ContractUUID
+    bookmark_id: ContractUUID
     reporter: str
     reason: Literal["spam", "offensive", "broken-link", "other"]
     comment: str | None = None
@@ -230,7 +234,7 @@ class ReportPage(ContractModel):
 
 
 class Message(ContractModel):
-    id: UUID
+    id: ContractUUID
     key: str
     language: str
     text: str
@@ -270,7 +274,7 @@ class UserAccountPage(ContractModel):
 
 
 class AuditEntry(ContractModel):
-    id: UUID
+    id: ContractUUID
     actor: str
     action: str
     target_type: str

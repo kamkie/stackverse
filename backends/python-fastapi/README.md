@@ -1,6 +1,7 @@
 # Backend · Python FastAPI
 
-The Stackverse backend in Python 3.14: **FastAPI** with plain `psycopg`
+The Stackverse backend, tested locally and in unit CI with Python 3.14:
+**FastAPI** with plain `psycopg`
 queries against PostgreSQL, JWT bearer authentication with PyJWT against
 Keycloak's JWKS, and structured stdout logging. Shared behavior, endpoints,
 and environment variables are documented once in [backends/README.md](../README.md)
@@ -49,6 +50,34 @@ from the repo root:
 ```sh
 docker build -t stackverse/backend-python-fastapi:local -f backends/python-fastapi/Dockerfile .
 ```
+
+The image build uses four parallel gRPC compiler jobs. On low-memory hosts,
+pass `--build-arg GRPC_PYTHON_BUILD_EXT_COMPILER_JOBS=1` to reduce memory use.
+
+The container uses the Python 3.16 alpha and is exercised by the conformance
+suite. Since `psycopg-binary` wheels are not yet available for 3.16, it uses
+the pure Python implementation with system `libpq` instead. The container
+installs native build tools for dependencies without 3.16 wheels. Native
+compilation uses `-O1 -g0` to reduce build time and image size.
+
+CFFI 2.1.1 fails to build on 3.16 because CPython removed
+`Py_FileSystemDefaultEncoding`. The image temporarily pins an
+[upstream snapshot](https://github.com/python-cffi/cffi/commit/809c8648bdc540a5312e70e9b3364961ac802938)
+by commit and SHA-256. A PyPI release containing the
+[3.16 fix](https://github.com/python-cffi/cffi/pull/287) will allow normal
+dependency resolution again. Local Python 3.14 installs use PyPI as before.
+
+The image installs the Linux runtime packages from `requirements-316.txt`
+before copying the app, so edits to Python sources reuse the compiled wheels.
+To refresh the image dependencies, run the command in the lockfile header
+from this directory. Add `--upgrade` to refresh existing pins. The inputs are
+`pyproject.toml` and the temporary CFFI override in `requirements-316.in`.
+The build checks installed package requirements with `pip check`.
+
+Response models construct UUIDs with Python's public constructor before
+Pydantic validation. On 3.16 the UUID attributes are read-only, and the
+string conversion in pydantic-core 2.50.5 attempts to assign them. The API
+still exposes UUID-formatted strings.
 
 ## What this implementation demonstrates
 
