@@ -9,7 +9,7 @@ RUN npm install -g corepack@0.35.0 && corepack enable
 # manifest + lockfile first so the dependency layer caches across source changes
 COPY backends/node-ts/package.json backends/node-ts/yarn.lock backends/node-ts/.yarnrc.yml ./
 RUN yarn install --immutable
-COPY backends/node-ts/tsconfig.json ./
+COPY backends/node-ts/tsconfig.json backends/node-ts/typecheck.mjs ./
 COPY backends/node-ts/src src
 RUN yarn build
 # strip devDependencies from the PnP cache for the runtime stage

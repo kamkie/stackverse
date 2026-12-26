@@ -8,10 +8,10 @@
     "node": ">=22.15.0"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "node typecheck.mjs --emit",
     "start": "node dist/server.js",
     "dev": "yarn build && node --watch dist/server.js",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node typecheck.mjs",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write \"src/**/*.ts\" \"migrations/**/*.cjs\" \"*.{js,json,ts}\"",
     "format:check": "prettier --check \"src/**/*.ts\" \"migrations/**/*.cjs\" \"*.{js,json,ts}\"",
@@ -39,7 +39,9 @@
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "@vitest/coverage-v8": "^5.1.1",
+    "@yarnpkg/pnpify": "^4.1.8",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.1",
