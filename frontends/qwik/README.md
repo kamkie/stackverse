@@ -26,6 +26,10 @@ Svelte frontends, this implementation has no mock mode: run it against a real
 gateway or through the root dev-stack recipe and replace the frontend tab with
 `yarn dev` in this directory.
 
+`yarn typecheck` runs TypeScript 7.1 (`@typescript/native`) through
+`typecheck.mjs`, which uses PnPify to read Yarn archives. The Qwik ESLint
+plugin continues to use the TypeScript 5.9 API.
+
 ## Dev action log
 
 In dev the browser console is mirrored to the Vite dev server
@@ -82,10 +86,8 @@ Qwik's generated declaration internals while application code is still checked
 against the package's exported types. ESLint uses the Qwik and TypeScript rules,
 and Prettier supplies the formatting gate.
 
-Qwik 1.20 supports Vite versions below 8, and its generated declarations are not
-compatible with TypeScript 6. This variant therefore pins Vite 7.3 and TypeScript
-5.9 until a Qwik release supports those next major lines. The application is a
-deliberate static CSR build, so its client lifecycle/data-loading code uses
+Qwik 1.20 supports Vite versions below 8, so this variant pins Vite 7.3.
+The application is a deliberate static CSR build, so its client lifecycle/data-loading code uses
 `useVisibleTask$`; the Qwik lint rule that discourages it for SSR applications is
 disabled while all other recommended Qwik rules remain enforced with zero
 warnings allowed.
