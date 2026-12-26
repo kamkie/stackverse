@@ -1,4 +1,8 @@
+from uuid import UUID
+
+import pytest
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 
 from stackverse_backend import main
 from stackverse_backend.auth import Caller, authenticate_request
@@ -79,6 +83,24 @@ def test_response_models_omit_optional_fields() -> None:
     serialized = bookmark.model_dump(by_alias=True, exclude_none=True, mode="json")
     assert serialized["createdAt"] == "2026-01-01T00:00:00.000Z"
     assert serialized["updatedAt"] == "2026-01-01T00:00:00.123Z"
+
+
+def test_response_uuid_validation_and_wire_format() -> None:
+    data = {
+        "id": "127E19DE-46FC-4CA4-99F7-756459252276",
+        "key": "ui.example",
+        "language": "en",
+        "text": "Example",
+        "createdAt": "2026-01-01T00:00:00Z",
+        "updatedAt": "2026-01-01T00:00:00Z",
+    }
+    message = Message.model_validate(data)
+    assert message.id == UUID(data["id"])
+    assert Message.model_validate({**data, "id": message.id}).id == message.id
+    assert message.model_dump(mode="json")["id"] == data["id"].lower()
+    assert Message.model_json_schema()["properties"]["id"]["format"] == "uuid"
+    with pytest.raises(ValidationError):
+        Message.model_validate({**data, "id": "invalid"})
 
 
 def test_app_schema_declares_request_and_response_models() -> None:

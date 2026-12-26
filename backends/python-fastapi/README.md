@@ -74,6 +74,11 @@ from this directory. Add `--upgrade` to refresh existing pins. The inputs are
 `pyproject.toml` and the temporary CFFI override in `requirements-316.in`.
 The build checks installed package requirements with `pip check`.
 
+Response models construct UUIDs with Python's public constructor before
+Pydantic validation. On 3.16 the UUID attributes are read-only, and the
+string conversion in pydantic-core 2.50.5 attempts to assign them. The API
+still exposes UUID-formatted strings.
+
 ## What this implementation demonstrates
 
 - **FastAPI with typed Pydantic boundaries** — handlers live in resource-oriented
