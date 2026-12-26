@@ -28,6 +28,10 @@ breaks PnP, switch `.yarnrc.yml` to `nodeLinker: node-modules`.
 mode. Mocking is a per-implementation convenience, not part of the frontend
 contract.
 
+`yarn typecheck` runs TypeScript 7.1 (`@typescript/native`) through
+`typecheck.mjs`, which uses PnPify to read Yarn archives. The `typescript`
+package supplies the TypeScript 6 API for ESLint.
+
 ## Deliberate deviations & notes
 
 - **Light DOM over shadow DOM.** Lit defaults to shadow roots, but Stackverse's
