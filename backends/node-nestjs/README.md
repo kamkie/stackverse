@@ -37,7 +37,7 @@ Tests (unit tests plus in-process Nest/Fastify HTTP tests, no containers):
 
 ```sh
 yarn lint
-yarn typecheck      # tsc --noEmit
+yarn typecheck      # TypeScript 7.1 without emitting files
 yarn test           # vitest
 yarn format:check
 ```
@@ -54,6 +54,11 @@ from the repo root:
 ```sh
 docker build -t stackverse/backend-node-nestjs:local -f backends/node-nestjs/Dockerfile .
 ```
+
+`yarn typecheck` runs TypeScript 7.1 (`@typescript/native`) through
+`typecheck.mjs`, which uses PnPify to read Yarn archives. The `typescript`
+package supplies the TypeScript 6 API for ESLint.
+The Nest CLI still uses the TypeScript 6 API for decorator metadata and watch mode.
 
 ## What this implementation demonstrates
 
@@ -104,7 +109,7 @@ docker build -t stackverse/backend-node-nestjs:local -f backends/node-nestjs/Doc
 - **Body-hash ETags** - `sendWithEtag` (`src/etag.ts`) hashes the serialized
   response, a stateless revalidation scheme with deterministic message bundle
   and stats bodies.
-- **Yarn Berry PnP, ESM, Nest CLI, and tsc** - zero `node_modules`, matching
+- **Yarn Berry PnP, ESM, Nest CLI, and TypeScript 7.1** - zero `node_modules`, matching
   the repo's other Node projects; the Docker runtime stage runs plain `node`
   with the PnP require hook + ESM loader, no Yarn in the image.
 - **Observability** (docs/RUNNING.md) - the OpenTelemetry NodeSDK, wired in

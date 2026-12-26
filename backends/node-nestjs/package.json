@@ -8,14 +8,14 @@
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
   },
   "scripts": {
-    "build": "nest build",
+    "build": "yarn typecheck && nest build",
     "start": "node dist/server.js",
     "dev": "nest start --watch",
     "start:dev": "nest start --watch",
     "lint": "eslint \"src/**/*.ts\"",
     "format": "prettier --write \"src/**/*.ts\" \"*.json\"",
     "format:check": "prettier --check \"src/**/*.ts\" \"*.json\"",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node typecheck.mjs",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -52,7 +52,9 @@
     "@nestjs/testing": "^12.7.6",
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "@vitest/coverage-v8": "^5.1.1",
+    "@yarnpkg/pnpify": "^4.1.8",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "prettier": "^3.10.3",
