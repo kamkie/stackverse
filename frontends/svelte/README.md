@@ -16,7 +16,7 @@ yarn lint             # ESLint with TypeScript and Svelte rules
 yarn format:check     # verify Svelte-aware Prettier formatting
 yarn test             # Vitest helper and Svelte component tests
 yarn test:coverage    # instrument all runtime src files and emit LCOV
-yarn typecheck        # svelte-check diagnostics
+yarn typecheck        # svelte-check and TypeScript 7.1 diagnostics
 yarn build            # typecheck + static production bundle in dist/
 yarn check            # lint + format + typecheck + build + all-source coverage
 ```
@@ -31,6 +31,11 @@ On Windows, `svelte-check` can report Yarn PnP path-casing errors when the
 global cache and checkout are on different drives. `yarn build` deliberately
 keeps typechecking mandatory; if this environment-specific error occurs, align
 Yarn's `globalFolder` with the checkout drive rather than bypassing the check.
+
+`yarn typecheck` runs TypeScript 7.1 (`@typescript/native`) through
+`typecheck.mjs`, which uses PnPify to read Yarn archives. The `typescript`
+package supplies the TypeScript 6 API for ESLint.
+`svelte-check` checks the components first using the TypeScript 6 API.
 
 ## Deliberate routing boundary
 

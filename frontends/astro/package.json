@@ -6,11 +6,11 @@
   "packageManager": "yarn@4.17.1+sha512.ccbfabf7d7b6b32075088be9386fb9a2e00bb6887ef07fa56effabc890a56d53da1ccc4128d62db245fcbd3961b236d75335bdf7d5320ed6eafb7588b7ad4697",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build && node scripts/externalize-inline-assets.mjs",
+    "build": "yarn typecheck && astro build && node scripts/externalize-inline-assets.mjs",
     "preview": "astro preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "astro check"
+    "typecheck": "astro check && tsc --noEmit"
   },
   "dependencies": {
     "solid-js": "^1.9.15"
@@ -21,10 +21,11 @@
     "@solidjs/testing-library": "^0.8.10",
     "@testing-library/dom": "^10.4.2",
     "@types/node": "^26.6.12",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "@vitest/coverage-v8": "^5.1.1",
     "astro": "^7.5.2",
     "jsdom": "^31.3.0",
-    "typescript": "^6.0.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.4.5",
     "vite-plugin-solid": "^2.11.17",
     "vitest": "^5.1.1"

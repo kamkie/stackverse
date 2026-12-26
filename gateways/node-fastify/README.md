@@ -61,7 +61,7 @@ Route contract, cookie rules, and the login sequence live in
   `LOG_FORMAT=text`, and structured `event`/`outcome` fields for the contract
   events. Tokens, cookies, and client secrets are never logged.
 - **Tooling** uses a flat ESLint configuration for JavaScript and TypeScript,
-  Prettier for deterministic formatting, and strict `tsc` checks. All three
+  Prettier for deterministic formatting, and strict TypeScript 7.1 checks. All three
   run locally and in the component workflow.
 
 ## Logging conformance
@@ -119,6 +119,11 @@ yarn typecheck
 yarn build
 yarn test --coverage   # LCOV under coverage/
 ```
+
+`yarn typecheck` runs TypeScript 7.1 (`@typescript/native`) through
+`typecheck.mjs`, which uses PnPify to read Yarn archives. The `typescript`
+package supplies the TypeScript 6 API for ESLint.
+The build uses TypeScript 7.1 to emit JavaScript and source maps before copying static files.
 
 ## Docker
 

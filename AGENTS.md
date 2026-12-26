@@ -32,7 +32,10 @@ implemented in many stacks. Read these before changing anything:
 
 - Work inside one implementation directory at a time; each has its own build and
   toolchain. Run builds/tests from that directory, not the repo root.
-- Application projects currently use TypeScript 6 (Qwik uses TypeScript 5).
+- Applications with `@typescript/native` run TypeScript 7.1 in `yarn typecheck`
+  and production builds. Their `typescript` dependency supplies the older API
+  for ESLint, code generators and framework tools. PnP projects use a local
+  `typecheck.mjs` with PnPify. Astro uses its node-modules linker and native CLI.
   The [TypeScript test suites](testing/README.md#typescript-checks) use
   TypeScript 7.1 with Yarn PnP through the compiler API. The native CLI alone
   cannot resolve the PnP graph. A TypeScript 7 upgrade is blocked until a

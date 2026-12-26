@@ -17,7 +17,7 @@ OpenAPI contract. It imports the shared stylesheets from
 yarn install
 yarn dev              # Astro dev server on :5173; proxies /api and /auth to :8000
 yarn test             # Vitest unit and component tests
-yarn build            # astro check + static production build in dist/
+yarn build            # typecheck + static production build in dist/
 ```
 
 Astro 7 and its Vite virtual modules do not support Yarn Plug'n'Play resolution.
@@ -32,6 +32,10 @@ lockfile mixing Vite 8.3.4 and 8.3.8 causes TS2321 (excessive stack depth)
 when Astro checks the Vite plugin types in `astro.config.ts`; aligning the
 direct dependency and deduplicating to 8.3.8 fixes it without type casts.
 Use `yarn dedupe vite --check` to verify the lockfile stays aligned.
+
+`yarn typecheck` runs `astro check` with the TypeScript 6 compatibility API,
+then runs the native TypeScript 7.1 compiler (`@typescript/native`) on the
+project with `tsc --noEmit`.
 
 ## Architecture
 

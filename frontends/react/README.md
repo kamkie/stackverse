@@ -32,6 +32,11 @@ PnP-specific bugs will no longer be actively worked on") — everything works
 today (dev, build, vitest); if a future Vite breaks PnP, switch
 `.yarnrc.yml` to `nodeLinker: node-modules`.
 
+`yarn typecheck` runs TypeScript 7.1 (`@typescript/native`) through
+`typecheck.mjs`, which uses PnPify to read Yarn archives. The `typescript`
+package supplies the TypeScript 6 API for ESLint.
+OpenAPI generation also uses the TypeScript 6 API.
+
 ## Administrative data refresh
 
 After a message, user-status or report mutation succeeds, matching in-flight

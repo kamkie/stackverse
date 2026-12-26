@@ -48,7 +48,7 @@ jobs:
         run: yarn generate:api:check
       - name: Lint
         run: yarn lint
-      # `yarn build` runs the typecheck (tsc --noEmit) before vite build
+      # `yarn build` runs the native TypeScript check before vite build
       - name: Typecheck and build
         run: yarn build
       - name: Unit tests
