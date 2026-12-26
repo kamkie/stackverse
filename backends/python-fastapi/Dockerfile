@@ -9,15 +9,14 @@ WORKDIR /build
 RUN python -m venv /venv
 ENV PATH="/venv/bin:${PATH}"
 RUN python -m pip install --upgrade pip
-COPY backends/python-fastapi/pyproject.toml ./
-COPY backends/python-fastapi/stackverse_backend stackverse_backend
-# CFFI 2.1.1 uses Py_FileSystemDefaultEncoding, removed in CPython 3.16.
-# Pin the upstream fix by commit and archive digest until a compatible release.
+COPY backends/python-fastapi/requirements-316.txt ./
 # Limit native compilation time and debug data while grpcio lacks wheels.
 RUN CFLAGS="-O1 -g0" CXXFLAGS="-O1 -g0" \
     GRPC_PYTHON_BUILD_EXT_COMPILER_JOBS="$GRPC_PYTHON_BUILD_EXT_COMPILER_JOBS" \
-    python -m pip install --no-cache-dir . \
-    "cffi @ https://github.com/python-cffi/cffi/archive/809c8648bdc540a5312e70e9b3364961ac802938.tar.gz#sha256=ef7b0eec6b5d75ec91024ba130ac8ec4ff38670ee630ad8e066c9fb756046363"
+    python -m pip install --no-cache-dir -r requirements-316.txt
+COPY backends/python-fastapi/pyproject.toml ./
+COPY backends/python-fastapi/stackverse_backend stackverse_backend
+RUN python -m pip install --no-cache-dir --no-deps .
 RUN python -m pip check
 
 FROM python:3.16.0a2-slim

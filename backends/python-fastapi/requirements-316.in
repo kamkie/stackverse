@@ -1,0 +1,2 @@
+# CFFI 2.1.1 uses Py_FileSystemDefaultEncoding, removed in CPython 3.16.
+cffi @ https://github.com/python-cffi/cffi/archive/809c8648bdc540a5312e70e9b3364961ac802938.tar.gz#sha256=ef7b0eec6b5d75ec91024ba130ac8ec4ff38670ee630ad8e066c9fb756046363

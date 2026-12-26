@@ -67,6 +67,13 @@ by commit and SHA-256. A PyPI release containing the
 [3.16 fix](https://github.com/python-cffi/cffi/pull/287) will allow normal
 dependency resolution again. Local Python 3.14 installs use PyPI as before.
 
+The image installs the Linux runtime packages from `requirements-316.txt`
+before copying the app, so edits to Python sources reuse the compiled wheels.
+To refresh the image dependencies, run the command in the lockfile header
+from this directory. Add `--upgrade` to refresh existing pins. The inputs are
+`pyproject.toml` and the temporary CFFI override in `requirements-316.in`.
+The build checks installed package requirements with `pip check`.
+
 ## What this implementation demonstrates
 
 - **FastAPI with typed Pydantic boundaries** — handlers live in resource-oriented
