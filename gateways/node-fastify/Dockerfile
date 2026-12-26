@@ -7,7 +7,7 @@ WORKDIR /app
 RUN npm install -g corepack@0.35.0 && corepack enable
 COPY package.json yarn.lock .yarnrc.yml ./
 RUN yarn install --immutable
-COPY tsconfig.json ./
+COPY tsconfig.json typecheck.mjs ./
 COPY scripts scripts
 COPY src src
 RUN yarn build
