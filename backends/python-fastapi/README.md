@@ -57,7 +57,15 @@ pass `--build-arg GRPC_PYTHON_BUILD_EXT_COMPILER_JOBS=1` to reduce memory use.
 The container uses the Python 3.16 alpha and is exercised by the conformance
 suite. Since `psycopg-binary` wheels are not yet available for 3.16, it uses
 the pure Python implementation with system `libpq` instead. The container
-installs native build tools for dependencies without 3.16 wheels.
+installs native build tools for dependencies without 3.16 wheels. Native
+compilation uses `-O1 -g0` to reduce build time and image size.
+
+CFFI 2.1.1 fails to build on 3.16 because CPython removed
+`Py_FileSystemDefaultEncoding`. The image temporarily pins an
+[upstream snapshot](https://github.com/python-cffi/cffi/commit/809c8648bdc540a5312e70e9b3364961ac802938)
+by commit and SHA-256. A PyPI release containing the
+[3.16 fix](https://github.com/python-cffi/cffi/pull/287) will allow normal
+dependency resolution again. Local Python 3.14 installs use PyPI as before.
 
 ## What this implementation demonstrates
 
