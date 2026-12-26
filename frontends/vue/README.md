@@ -33,6 +33,13 @@ Component tests mount SFCs with `@vue/test-utils` and assert rendered DOM plus
 Vue-emitted events. ESLint uses `eslint-plugin-vue`'s recommended flat config,
 and Prettier provides the separate formatting gate; both run in CI.
 
+`yarn typecheck` runs TypeScript 7.1 (`@typescript/native`) through
+`typecheck.mjs`, which uses PnPify to read Yarn archives. The `typescript`
+package supplies the TypeScript 6 API for ESLint.
+`vue-tsc` checks the single-file components and emits declarations under
+`.tmp/vue-types/`. The native check resolves component imports against those
+declarations via `tsconfig.native.json`.
+
 ## Dev action log
 
 In dev the browser console is mirrored to the dev server (`[browser]` lines in

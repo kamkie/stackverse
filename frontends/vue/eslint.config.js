@@ -9,6 +9,7 @@ export default tseslint.config(
     ignores: [
       ".pnp.*",
       ".yarn/**",
+      ".tmp/vue-types/**",
       "coverage/**",
       "dist/**",
       "public/mockServiceWorker.js",
