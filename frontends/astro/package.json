@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/solid-js": "^7.1.6",
+    "@astrojs/solid-js": "^8.0.1",
     "@solidjs/testing-library": "^0.8.10",
     "@testing-library/dom": "^10.4.2",
     "@types/node": "^26.6.12",
