@@ -61,14 +61,14 @@ async function fetchBundle(lang: string | null): Promise<CachedBundle> {
   return fresh;
 }
 
-const initialState: I18nState = {
+export const initialI18n: I18nState = {
   lang: null,
   resolvedLanguage: "en",
   messages: {},
   ready: false,
 };
 
-export const [i18n, setI18n] = createSignal<I18nState>(initialState);
+export const [i18n, setI18n] = createSignal<I18nState>(initialI18n);
 
 export const SUPPORTED_LANGUAGES = ["en", "pl"] as const;
 

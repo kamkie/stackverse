@@ -1,7 +1,7 @@
-import { onMount, Show } from "solid-js";
-import { initializeClient } from "../../lib/initializeClient";
-import { i18n, m } from "../../lib/i18n";
-import { isModerator, me, session } from "../../lib/session";
+import { Show } from "solid-js";
+import { useClientState } from "../../lib/initializeClient";
+import { m } from "../../lib/i18n";
+import { isModerator } from "../../lib/session";
 
 interface Props {
   currentPath: string;
@@ -15,7 +15,7 @@ export default function PrimaryNavigation(props: Props) {
     return `sv-nav-link${active ? " is-active" : ""}`;
   };
 
-  onMount(() => void initializeClient());
+  const { i18n, me, session } = useClientState();
 
   return (
     <nav class="sv-nav" aria-label="Primary">

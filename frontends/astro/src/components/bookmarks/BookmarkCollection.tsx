@@ -1,4 +1,4 @@
-import { createSignal, For, onCleanup, onMount, Show } from "solid-js";
+import { createSignal, For, onFlush, onSettled, Show } from "solid-js";
 import { api } from "../../lib/api";
 import { loadBookmarkCursor } from "../../lib/bookmarkCursor";
 import { BOOKMARK_TAG_SELECTED, BOOKMARK_TAGS_CHANGED } from "../../lib/events";
@@ -81,16 +81,14 @@ export function BookmarkCollectionContent(props: Props) {
     window.dispatchEvent(new Event(BOOKMARK_TAGS_CHANGED));
   }
 
-  onMount(() => {
+  onSettled(() => {
     const selectTag = (event: Event) => {
       setSelectedTag((event as CustomEvent<string>).detail);
-      void load();
+      onFlush(() => void load());
     };
     window.addEventListener(BOOKMARK_TAG_SELECTED, selectTag);
-    onCleanup(() =>
-      window.removeEventListener(BOOKMARK_TAG_SELECTED, selectTag),
-    );
     void load();
+    return () => window.removeEventListener(BOOKMARK_TAG_SELECTED, selectTag);
   });
 
   return (
@@ -155,17 +153,14 @@ export function BookmarkCollectionContent(props: Props) {
           </Show>
         </>
       )}
-      <Show when={dialog()}>
-        {(currentDialog) => {
-          const current = currentDialog();
-          return (
-            <BookmarkFormDialog
-              bookmark={current.mode === "edit" ? current.bookmark : undefined}
-              onSaved={reloadAfterSave}
-              onClose={() => setDialog(null)}
-            />
-          );
-        }}
+      <Show when={dialog()} keyed>
+        {(current) => (
+          <BookmarkFormDialog
+            bookmark={current.mode === "edit" ? current.bookmark : undefined}
+            onSaved={reloadAfterSave}
+            onClose={() => setDialog(null)}
+          />
+        )}
       </Show>
 
       <Show when={deleting()}>

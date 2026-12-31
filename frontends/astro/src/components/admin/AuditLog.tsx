@@ -1,4 +1,4 @@
-import { createSignal, For, onCleanup, onMount, Show } from "solid-js";
+import { createSignal, For, onFlush, onSettled, Show } from "solid-js";
 import Pagination from "../Pagination";
 import { api, queryString } from "../../lib/api";
 import { endOfDayIso, formatDate } from "../../lib/format";
@@ -65,7 +65,7 @@ export function AuditLogContent() {
   function reloadFirstPage() {
     clearPendingFilterReload();
     setPage(0);
-    void load({ clear: true });
+    onFlush(() => void load({ clear: true }));
   }
 
   function scheduleFilterReload() {
@@ -84,14 +84,13 @@ export function AuditLogContent() {
     setFrom("");
     setTo("");
     setPage(0);
-    void load({ clear: true });
+    onFlush(() => void load({ clear: true }));
   }
 
-  onMount(() => {
+  onSettled(() => {
     void load();
+    return clearPendingFilterReload;
   });
-
-  onCleanup(clearPendingFilterReload);
 
   return (
     <>
@@ -177,7 +176,7 @@ export function AuditLogContent() {
                   {(entry) => (
                     <tr>
                       <td>
-                        <time dateTime={entry.createdAt}>
+                        <time datetime={entry.createdAt}>
                           {formatDate(entry.createdAt, i18n().resolvedLanguage)}
                         </time>
                       </td>
@@ -199,7 +198,7 @@ export function AuditLogContent() {
             totalPages={audit()!.totalPages}
             onPage={(next) => {
               setPage(next);
-              void load();
+              onFlush(() => void load());
             }}
           />
         </>

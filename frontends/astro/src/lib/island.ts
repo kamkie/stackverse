@@ -1,7 +1,6 @@
-import { createSignal, onCleanup, onMount } from "solid-js";
-import { initializeClient } from "./initializeClient";
-import { i18n } from "./i18n";
-import { expireSession, session } from "./session";
+import { createSignal, onSettled } from "solid-js";
+import { useClientState } from "./initializeClient";
+import { expireSession } from "./session";
 export type ToastFn = (message: string, tone?: "success" | "danger") => void;
 
 interface Toast {
@@ -11,6 +10,7 @@ interface Toast {
 }
 
 export function useIsland() {
+  const { i18n, session } = useClientState();
   const [toasts, setToasts] = createSignal<Toast[]>([]);
   let toastId = 0;
 
@@ -26,17 +26,14 @@ export function useIsland() {
     );
   }
 
-  onMount(() => {
+  onSettled(() => {
     const onUnauthorized = () => {
       expireSession();
       location.assign("/feed");
     };
 
     window.addEventListener("stackverse:unauthorized", onUnauthorized);
-    onCleanup(() =>
-      window.removeEventListener("stackverse:unauthorized", onUnauthorized),
-    );
-    void initializeClient();
+    return () => window.removeEventListener("stackverse:unauthorized", onUnauthorized);
   });
 
   return {

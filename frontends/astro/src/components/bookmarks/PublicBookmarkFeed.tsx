@@ -1,4 +1,4 @@
-import { createSignal, For, onMount, Show } from "solid-js";
+import { createSignal, For, onSettled, Show } from "solid-js";
 import BookmarkCard from "../BookmarkCard";
 import ReportDialog from "../ReportDialog";
 import { loadBookmarkCursor } from "../../lib/bookmarkCursor";
@@ -50,7 +50,7 @@ export function PublicBookmarkFeedContent(props: Props) {
     }
   }
 
-  onMount(() => {
+  onSettled(() => {
     void load();
   });
 

@@ -1,4 +1,4 @@
-import { createSignal, For, onMount, Show } from "solid-js";
+import { createSignal, For, onFlush, onSettled, Show } from "solid-js";
 import BookmarkContext from "../BookmarkContext";
 import ConfirmDialog from "../ConfirmDialog";
 import Dialog from "../Dialog";
@@ -48,19 +48,19 @@ export function UserReportListContent(props: Props) {
   const [editPending, setEditPending] = createSignal(false);
   let loadRequest = 0;
 
-  async function load() {
+  async function load(requestedPage = page()) {
     const request = ++loadRequest;
     setLoading(true);
     setError(null);
     try {
       const nextReports = await api<Page<Report>>(
-        `/api/v1/reports${queryString({ status: status(), page: page() })}`,
+        `/api/v1/reports${queryString({ status: status(), page: requestedPage })}`,
       );
       if (request !== loadRequest) return;
-      const previousPage = previousPageForEmpty(nextReports, page());
+      const previousPage = previousPageForEmpty(nextReports, requestedPage);
       if (previousPage !== null) {
         setPage(previousPage);
-        await load();
+        await load(previousPage);
         return;
       }
       setReports(nextReports);
@@ -124,7 +124,7 @@ export function UserReportListContent(props: Props) {
     }
   }
 
-  onMount(() => {
+  onSettled(() => {
     void load();
   });
 
@@ -138,7 +138,7 @@ export function UserReportListContent(props: Props) {
           onChange={(event) => {
             setStatus(event.currentTarget.value as ReportStatus | "");
             setPage(0);
-            void load();
+            onFlush(() => void load());
           }}
         >
           <option value="">
@@ -187,7 +187,7 @@ export function UserReportListContent(props: Props) {
                   {(report) => (
                     <tr data-ctx={`report:${report.id}`}>
                       <td>
-                        <time dateTime={report.createdAt}>
+                        <time datetime={report.createdAt}>
                           {formatDate(
                             report.createdAt,
                             i18n().resolvedLanguage,
@@ -242,7 +242,7 @@ export function UserReportListContent(props: Props) {
             totalPages={reports()!.totalPages}
             onPage={(next) => {
               setPage(next);
-              void load();
+              onFlush(() => void load());
             }}
           />
         </>

@@ -1,4 +1,4 @@
-import { createSignal, For, onMount, Show } from "solid-js";
+import { createSignal, For, onFlush, onSettled, Show } from "solid-js";
 import BookmarkContext from "../BookmarkContext";
 import Pagination from "../Pagination";
 import { api, jsonBody, queryString } from "../../lib/api";
@@ -19,19 +19,19 @@ export function ReportsContent() {
   const [resolvingId, setResolvingId] = createSignal<string | null>(null);
   let loadRequest = 0;
 
-  async function load() {
+  async function load(requestedPage = page()) {
     const request = ++loadRequest;
     setLoading(true);
     setError(null);
     try {
       const nextReports = await api<Page<Report>>(
-        `/api/v1/admin/reports${queryString({ status: status(), page: page() })}`,
+        `/api/v1/admin/reports${queryString({ status: status(), page: requestedPage })}`,
       );
       if (request !== loadRequest) return;
-      const previousPage = previousPageForEmpty(nextReports, page());
+      const previousPage = previousPageForEmpty(nextReports, requestedPage);
       if (previousPage !== null) {
         setPage(previousPage);
-        await load();
+        await load(previousPage);
         return;
       }
       setReports(nextReports);
@@ -60,7 +60,7 @@ export function ReportsContent() {
     }
   }
 
-  onMount(() => {
+  onSettled(() => {
     void load();
   });
 
@@ -73,7 +73,7 @@ export function ReportsContent() {
           onChange={(event) => {
             setStatus(event.currentTarget.value as ReportStatus);
             setPage(0);
-            void load();
+            onFlush(() => void load());
           }}
         >
           <For each={REPORT_STATUSES}>
@@ -119,7 +119,7 @@ export function ReportsContent() {
                   {(report) => (
                     <tr data-ctx={`report:${report.id}`}>
                       <td>
-                        <time dateTime={report.createdAt}>
+                        <time datetime={report.createdAt}>
                           {formatDate(
                             report.createdAt,
                             i18n().resolvedLanguage,
@@ -208,7 +208,7 @@ export function ReportsContent() {
             totalPages={reports()!.totalPages}
             onPage={(next) => {
               setPage(next);
-              void load();
+              onFlush(() => void load());
             }}
           />
         </>
