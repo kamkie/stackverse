@@ -24,7 +24,7 @@ jobs:
   gateway-python:
     name: Gateway · Python Starlette
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: gateways/python
@@ -65,3 +65,10 @@ jobs:
           files: gateways/python/TestResults/junit.xml
           flags: gateway-python
           token: ${{ secrets.CODECOV_TOKEN }}
+      - name: Build and smoke-test the Python gateway image
+        run: |
+          docker build -t stackverse/gateway-python:ci .
+          container=$(docker run -d -p 127.0.0.1:8000:8000 stackverse/gateway-python:ci)
+          trap 'docker logs "$container"; docker rm -f "$container"' EXIT
+          curl --fail --retry 10 --retry-all-errors --retry-delay 1 --max-time 5 \
+            http://127.0.0.1:8000/ | grep -F '<title>Stackverse Gateway</title>'
