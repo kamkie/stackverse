@@ -58,7 +58,7 @@ Status against the template in [docs/LOGGING.md](../../docs/LOGGING.md) §10.
 | Requirement | Status |
 |---|---|
 | stdout-only logging | ✅ |
-| OTLP log export behind `OTEL_SDK_DISABLED` | ✅ (OpenTelemetry SDK logging handler) |
+| OTLP log export behind `OTEL_SDK_DISABLED` | ✅ (OpenTelemetry logging instrumentation handler) |
 | lifecycle events at `INFO` | ✅ |
 | expected 4xx not logged as errors | ✅ |
 | secrets kept out of logs | ✅ |
@@ -117,7 +117,7 @@ docker build -t stackverse/gateway-python:local .
 ```
 
 The image uses Python 3.16 alpha. The gateway workflow builds it and checks
-the bundled page in addition to running unit tests on Python 3.14. The build
+the bundled page with telemetry off and on, alongside Python 3.14 unit tests. The build
 stage compiles packages that lack 3.16 wheels. On low-memory hosts, pass
 `--build-arg GRPC_PYTHON_BUILD_EXT_COMPILER_JOBS=1` to reduce the default
 four parallel gRPC compiler jobs to one.

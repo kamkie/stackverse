@@ -207,8 +207,7 @@ def build_app(
         return await _static_spa(request, gateway.spa_root)
 
     @asynccontextmanager
-    async def lifespan(app: Starlette) -> AsyncIterator[None]:
-        shutdown_otel = configure_otel(app, gateway)
+    async def lifespan(_app: Starlette) -> AsyncIterator[None]:
         log_event(
             "info",
             "application_start",
@@ -227,8 +226,8 @@ def build_app(
                 await client.aclose()
             if owns_store:
                 await store.close()
-            shutdown_otel()
             log_event("info", "application_stop", "success", "Gateway stopped")
+            shutdown_otel()
 
     app = Starlette(
         routes=[
@@ -244,6 +243,8 @@ def build_app(
         middleware=[Middleware(EdgeSecurityMiddleware, secure=gateway.cookies_secure)],
     )
 
+    # Starlette freezes the middleware stack before entering the lifespan.
+    shutdown_otel = configure_otel(app, gateway)
     return app
 
 

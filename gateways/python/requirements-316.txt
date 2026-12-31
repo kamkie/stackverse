@@ -22,6 +22,7 @@ opentelemetry-exporter-otlp-proto-grpc==1.46.2
 opentelemetry-instrumentation==0.67b2
 opentelemetry-instrumentation-asgi==0.67b2
 opentelemetry-instrumentation-httpx==0.67b2
+opentelemetry-instrumentation-logging==0.67b2
 opentelemetry-instrumentation-starlette==0.67b2
 opentelemetry-proto==1.46.2
 opentelemetry-sdk==1.46.2
