@@ -2,7 +2,7 @@
 #
 #   docker build -t stackverse/backend-python-fastapi:local -f backends/python-fastapi/Dockerfile .
 
-FROM python:3.16.0a2-slim AS build
+FROM python:3.16.0a3-slim AS build
 ARG GRPC_PYTHON_BUILD_EXT_COMPILER_JOBS=4
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential libffi-dev && rm -rf /var/lib/apt/lists/*
 WORKDIR /build
@@ -19,7 +19,7 @@ COPY backends/python-fastapi/stackverse_backend stackverse_backend
 RUN python -m pip install --no-cache-dir --no-deps .
 RUN python -m pip check
 
-FROM python:3.16.0a2-slim
+FROM python:3.16.0a3-slim
 RUN apt-get update && apt-get install -y --no-install-recommends libpq5 && rm -rf /var/lib/apt/lists/*
 RUN addgroup --system app && adduser --system --ingroup app app
 WORKDIR /app
