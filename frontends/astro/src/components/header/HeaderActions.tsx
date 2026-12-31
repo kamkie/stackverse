@@ -1,4 +1,4 @@
-import { createSignal, For, onMount, Show } from "solid-js";
+import { createSignal, For, onSettled, Show } from "solid-js";
 import { initializeClient } from "../../lib/initializeClient";
 import { i18n, m, setLanguage, SUPPORTED_LANGUAGES } from "../../lib/i18n";
 import { LOGIN_URL, logout, me, session } from "../../lib/session";
@@ -12,7 +12,7 @@ import {
 export default function HeaderActions() {
   const [theme, setTheme] = createSignal<ThemeOption>(readStoredTheme());
 
-  onMount(() => {
+  onSettled(() => {
     void initializeClient();
     if (import.meta.env.DEV) {
       void import("../../dev/forwardConsoleToDevServer").then(

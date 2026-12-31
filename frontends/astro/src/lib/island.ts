@@ -1,4 +1,4 @@
-import { createSignal, onCleanup, onMount } from "solid-js";
+import { createSignal, onSettled } from "solid-js";
 import { initializeClient } from "./initializeClient";
 import { i18n } from "./i18n";
 import { expireSession, session } from "./session";
@@ -26,17 +26,15 @@ export function useIsland() {
     );
   }
 
-  onMount(() => {
+  onSettled(() => {
     const onUnauthorized = () => {
       expireSession();
       location.assign("/feed");
     };
 
     window.addEventListener("stackverse:unauthorized", onUnauthorized);
-    onCleanup(() =>
-      window.removeEventListener("stackverse:unauthorized", onUnauthorized),
-    );
     void initializeClient();
+    return () => window.removeEventListener("stackverse:unauthorized", onUnauthorized);
   });
 
   return {

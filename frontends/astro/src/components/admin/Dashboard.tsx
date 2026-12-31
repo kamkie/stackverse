@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, onMount, Show } from "solid-js";
+import { createMemo, createSignal, For, onSettled, Show } from "solid-js";
 import { api } from "../../lib/api";
 import { i18n, m, mc } from "../../lib/i18n";
 import type { AdminStats } from "../../lib/types";
@@ -21,7 +21,7 @@ export function DashboardContent() {
     );
   });
 
-  onMount(() => {
+  onSettled(() => {
     api<AdminStats>("/api/v1/admin/stats")
       .then(setStats)
       .catch((caught) =>

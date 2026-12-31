@@ -12,7 +12,7 @@
     "strict": true,
     "noEmit": true,
     "jsx": "preserve",
-    "jsxImportSource": "solid-js",
+    "jsxImportSource": "@solidjs/web",
     "types": ["vite/client", "vitest/globals"]
   },
   "include": [".astro/types.d.ts", "src/**/*.astro", "src/**/*.ts", "src/**/*.tsx", "astro.config.ts", "vitest.config.ts"],

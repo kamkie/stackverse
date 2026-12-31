@@ -1,4 +1,4 @@
-import { onMount } from "solid-js";
+import { onSettled } from "solid-js";
 import { initializeClient } from "../lib/initializeClient";
 import { i18n, m } from "../lib/i18n";
 
@@ -8,6 +8,6 @@ interface Props {
 }
 
 export default function LocalizedText(props: Props) {
-  onMount(() => void initializeClient());
+  onSettled(() => void initializeClient());
   return <>{i18n().ready ? m(i18n(), props.message) : props.fallback}</>;
 }

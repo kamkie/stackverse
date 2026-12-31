@@ -1,7 +1,7 @@
 # Frontend - Astro
 
 Astro 7 generates nine real file-based pages through a shared `.astro` layout and
-hydrates focused SolidJS components for their interactive Stackverse content. This boundary is deliberate:
+hydrates focused SolidJS 2 components for their interactive Stackverse content. This boundary is deliberate:
 Stackverse is authenticated, runtime-localized, and stateful on every screen, so
 there is no useful static page content to render ahead of the gateway session.
 Astro still owns the document, asset graph, static output, and development server;
@@ -32,6 +32,13 @@ lockfile mixing Vite 8.3.4 and 8.3.8 causes TS2321 (excessive stack depth)
 when Astro checks the Vite plugin types in `astro.config.ts`; aligning the
 direct dependency and deduplicating to 8.3.8 fixes it without type casts.
 Use `yarn dedupe vite --check` to verify the lockfile stays aligned.
+
+The `@astrojs/solid-js` 8 integration pairs Solid 2 with `@solidjs/web` for DOM
+rendering and JSX types. Vitest uses `@solidjs/vite-plugin` and the Solid 2
+release candidate of `@solidjs/testing-library` for the new renderer.
+Solid batches signal writes. Filter and pagination handlers
+use `onFlush` to read the new values when building API requests. Islands use
+`onSettled` for setup and return cleanup functions for listeners and timers.
 
 `yarn typecheck` runs `astro check` with the TypeScript 6 compatibility API,
 then runs the native TypeScript 7.1 compiler (`@typescript/native`) on the

@@ -1,4 +1,4 @@
-import { createSignal, For, onMount, Show } from "solid-js";
+import { createSignal, For, onFlush, onSettled, Show } from "solid-js";
 import ConfirmDialog from "../ConfirmDialog";
 import Dialog from "../Dialog";
 import Field from "../Field";
@@ -39,19 +39,19 @@ export function MessagesContent(props: Props) {
   const [deletePending, setDeletePending] = createSignal(false);
   let loadRequest = 0;
 
-  async function load() {
+  async function load(requestedPage = page()) {
     const request = ++loadRequest;
     setLoading(true);
     setError(null);
     try {
       const nextMessages = await api<Page<Message>>(
-        `/api/v1/messages${queryString({ q: q(), language: language(), page: page() })}`,
+        `/api/v1/messages${queryString({ q: q(), language: language(), page: requestedPage })}`,
       );
       if (request !== loadRequest) return;
-      const previousPage = previousPageForEmpty(nextMessages, page());
+      const previousPage = previousPageForEmpty(nextMessages, requestedPage);
       if (previousPage !== null) {
         setPage(previousPage);
-        await load();
+        await load(previousPage);
         return;
       }
       setMessages(nextMessages);
@@ -140,7 +140,7 @@ export function MessagesContent(props: Props) {
     setQ("");
     setLanguage("");
     setPage(0);
-    void load();
+    onFlush(() => void load());
   }
 
   function submit(event: SubmitEvent) {
@@ -148,7 +148,7 @@ export function MessagesContent(props: Props) {
     void save();
   }
 
-  onMount(() => {
+  onSettled(() => {
     void load();
   });
 
@@ -163,7 +163,7 @@ export function MessagesContent(props: Props) {
           onInput={(event) => {
             setQ(event.currentTarget.value);
             setPage(0);
-            void load();
+            onFlush(() => void load());
           }}
         />
         <select
@@ -173,7 +173,7 @@ export function MessagesContent(props: Props) {
           onChange={(event) => {
             setLanguage(event.currentTarget.value);
             setPage(0);
-            void load();
+            onFlush(() => void load());
           }}
         >
           <option value="">
@@ -261,15 +261,14 @@ export function MessagesContent(props: Props) {
             totalPages={messages()!.totalPages}
             onPage={(next) => {
               setPage(next);
-              void load();
+              onFlush(() => void load());
             }}
           />
         </>
       )}
 
-      <Show when={editing()}>
-        {(current) => {
-          const item = current();
+      <Show when={editing()} keyed>
+        {(item) => {
           return (
             <Dialog
               title={m(

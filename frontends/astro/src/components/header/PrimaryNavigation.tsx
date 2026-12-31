@@ -1,4 +1,4 @@
-import { onMount, Show } from "solid-js";
+import { onSettled, Show } from "solid-js";
 import { initializeClient } from "../../lib/initializeClient";
 import { i18n, m } from "../../lib/i18n";
 import { isModerator, me, session } from "../../lib/session";
@@ -15,7 +15,7 @@ export default function PrimaryNavigation(props: Props) {
     return `sv-nav-link${active ? " is-active" : ""}`;
   };
 
-  onMount(() => void initializeClient());
+  onSettled(() => void initializeClient());
 
   return (
     <nav class="sv-nav" aria-label="Primary">

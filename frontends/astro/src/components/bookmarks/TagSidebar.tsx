@@ -1,4 +1,4 @@
-import { createSignal, For, onCleanup, onMount } from "solid-js";
+import { createSignal, For, onSettled } from "solid-js";
 import { api } from "../../lib/api";
 import { BOOKMARK_TAGS_CHANGED } from "../../lib/events";
 import { i18n, m } from "../../lib/i18n";
@@ -21,10 +21,10 @@ export default function TagSidebar(props: Props) {
     }
   }
 
-  onMount(() => {
+  onSettled(() => {
     window.addEventListener(BOOKMARK_TAGS_CHANGED, reload);
-    onCleanup(() => window.removeEventListener(BOOKMARK_TAGS_CHANGED, reload));
     void reload();
+    return () => window.removeEventListener(BOOKMARK_TAGS_CHANGED, reload);
   });
 
   return (

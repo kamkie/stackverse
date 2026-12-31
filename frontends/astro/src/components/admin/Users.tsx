@@ -1,4 +1,4 @@
-import { createSignal, For, onMount, Show } from "solid-js";
+import { createSignal, For, onFlush, onSettled, Show } from "solid-js";
 import Dialog from "../Dialog";
 import Field from "../Field";
 import Pagination from "../Pagination";
@@ -76,7 +76,7 @@ export function UsersContent() {
     if (user) void setUserStatus(user.username, "blocked");
   }
 
-  onMount(() => {
+  onSettled(() => {
     void load();
   });
 
@@ -91,7 +91,7 @@ export function UsersContent() {
           onInput={(event) => {
             setQ(event.currentTarget.value);
             setPage(0);
-            void load();
+            onFlush(() => void load());
           }}
         />
       </div>
@@ -127,7 +127,7 @@ export function UsersContent() {
                     <tr data-ctx={`user:${user.username}`}>
                       <td>{user.username}</td>
                       <td>
-                        <time dateTime={user.lastSeen}>
+                        <time datetime={user.lastSeen}>
                           {formatDate(user.lastSeen, i18n().resolvedLanguage)}
                         </time>
                       </td>
@@ -188,7 +188,7 @@ export function UsersContent() {
             totalPages={users()!.totalPages}
             onPage={(next) => {
               setPage(next);
-              void load();
+              onFlush(() => void load());
             }}
           />
         </>

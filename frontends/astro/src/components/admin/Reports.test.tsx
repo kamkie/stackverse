@@ -16,6 +16,31 @@ beforeEach(() => {
 });
 
 describe("ReportsPage", () => {
+  it("requests the selected page and resets it when the status changes", async () => {
+    const queries: string[] = [];
+    vi.stubGlobal("fetch", async (url: URL) => {
+      if (url.pathname === "/api/v1/bookmarks/bookmark-1") {
+        return jsonResponse(bookmark());
+      }
+      const current = Number(url.searchParams.get("page"));
+      const status = url.searchParams.get("status");
+      const label = `${status} page ${current}`;
+      queries.push(label);
+      return jsonResponse(
+        page([report({ comment: label })], { page: current, totalPages: 2 }),
+      );
+    });
+
+    render(() => <ReportsPage />);
+    fireEvent.click(await screen.findByRole("button", { name: "next" }));
+    await screen.findByText("open page 1");
+    fireEvent.change(screen.getByRole("combobox"), {
+      target: { value: "dismissed" },
+    });
+    await screen.findByText("dismissed page 0");
+    expect(queries).toEqual(["open page 0", "open page 1", "dismissed page 0"]);
+  });
+
   it("uses the moderator endpoint for action, revision, and reopening", async () => {
     let status: ReportStatus = "open";
     const resolutions: ReportStatus[] = [];

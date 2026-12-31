@@ -12,12 +12,12 @@ interface Props {
 }
 
 export default function BookmarkFormDialog(props: Props) {
-  const [url, setUrl] = createSignal(props.bookmark?.url ?? "");
-  const [title, setTitle] = createSignal(props.bookmark?.title ?? "");
-  const [notes, setNotes] = createSignal(props.bookmark?.notes ?? "");
-  const [tags, setTags] = createSignal(props.bookmark?.tags.join(" ") ?? "");
+  const [url, setUrl] = createSignal(() => props.bookmark?.url ?? "");
+  const [title, setTitle] = createSignal(() => props.bookmark?.title ?? "");
+  const [notes, setNotes] = createSignal(() => props.bookmark?.notes ?? "");
+  const [tags, setTags] = createSignal(() => props.bookmark?.tags.join(" ") ?? "");
   const [visibility, setVisibility] = createSignal<Visibility>(
-    props.bookmark?.visibility ?? "private",
+    () => props.bookmark?.visibility ?? "private",
   );
   const [error, setError] = createSignal<unknown>(undefined);
   const [pending, setPending] = createSignal(false);
