@@ -71,7 +71,9 @@ The image installs the Linux runtime packages from `requirements-316.txt`
 before copying the app, so edits to Python sources reuse the compiled wheels.
 To refresh the image dependencies, run the command in the lockfile header
 from this directory. Add `--upgrade` to refresh existing pins. The inputs are
-`pyproject.toml` and the temporary CFFI override in `requirements-316.in`.
+`pyproject.toml` and the temporary CFFI pin in `cffi-316.in`. The distinct
+basename matters because Dependabot pairs `requirements-316.in` with
+`requirements-316.txt` and can regenerate the entire lock from just CFFI.
 The build checks installed package requirements with `pip check`.
 
 Response models construct UUIDs with Python's public constructor before

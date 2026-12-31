@@ -13,14 +13,15 @@ def configure_otel(app: Starlette, config: GatewayConfig) -> Callable[[], None]:
     if not config.otel_enabled:
         return lambda: None
 
-    from opentelemetry import _logs, metrics, trace
-    from opentelemetry.exporter.otlp.proto.grpc._log_exporter import OTLPLogExporter
+    from opentelemetry import logs, metrics, trace
+    from opentelemetry.exporter.otlp.proto.grpc.log_exporter import OTLPLogExporter
     from opentelemetry.exporter.otlp.proto.grpc.metric_exporter import OTLPMetricExporter
     from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
     from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
+    from opentelemetry.instrumentation.logging.handler import LoggingHandler
     from opentelemetry.instrumentation.starlette import StarletteInstrumentor
-    from opentelemetry.sdk._logs import LoggerProvider, LoggingHandler
-    from opentelemetry.sdk._logs.export import BatchLogRecordProcessor
+    from opentelemetry.sdk.logs import LoggerProvider
+    from opentelemetry.sdk.logs.export import BatchLogRecordProcessor
     from opentelemetry.sdk.metrics import MeterProvider
     from opentelemetry.sdk.metrics.export import PeriodicExportingMetricReader
     from opentelemetry.sdk.resources import Resource
@@ -40,13 +41,17 @@ def configure_otel(app: Starlette, config: GatewayConfig) -> Callable[[], None]:
 
     logger_provider = LoggerProvider(resource=resource)
     logger_provider.add_log_record_processor(BatchLogRecordProcessor(OTLPLogExporter()))
-    _logs.set_logger_provider(logger_provider)
-    logging.getLogger(LOGGER_NAME).addHandler(LoggingHandler(level=logging.NOTSET, logger_provider=logger_provider))
+    logs.set_logger_provider(logger_provider)
+    handler = LoggingHandler(logger_provider=logger_provider)
+    logging.getLogger(LOGGER_NAME).addHandler(handler)
 
     StarletteInstrumentor.instrument_app(app)
     HTTPXClientInstrumentor().instrument()
 
     def shutdown() -> None:
+        logging.getLogger(LOGGER_NAME).removeHandler(handler)
+        handler.close()
+        HTTPXClientInstrumentor().uninstrument()
         logger_provider.shutdown()
         meter_provider.shutdown()
         tracer_provider.shutdown()

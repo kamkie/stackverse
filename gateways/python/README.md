@@ -58,7 +58,7 @@ Status against the template in [docs/LOGGING.md](../../docs/LOGGING.md) §10.
 | Requirement | Status |
 |---|---|
 | stdout-only logging | ✅ |
-| OTLP log export behind `OTEL_SDK_DISABLED` | ✅ (OpenTelemetry SDK logging handler) |
+| OTLP log export behind `OTEL_SDK_DISABLED` | ✅ (OpenTelemetry logging instrumentation handler) |
 | lifecycle events at `INFO` | ✅ |
 | expected 4xx not logged as errors | ✅ |
 | secrets kept out of logs | ✅ |
@@ -115,3 +115,17 @@ docker build -t stackverse/gateway-python:local .
 # then from the repo root:
 # GATEWAY_IMAGE=stackverse/gateway-python:local docker compose --profile app up
 ```
+
+The image uses Python 3.16 alpha. The gateway workflow builds it and checks
+the bundled page with telemetry off and on, alongside Python 3.14 unit tests. The build
+stage compiles packages that lack 3.16 wheels. On low-memory hosts, pass
+`--build-arg GRPC_PYTHON_BUILD_EXT_COMPILER_JOBS=1` to reduce the default
+four parallel gRPC compiler jobs to one.
+
+Run the command in the header of `requirements-316.txt` from this directory
+to refresh the Linux image dependencies. Add `--upgrade` to update existing
+pins. The inputs are `pyproject.toml` and `cffi-316.in`, which pins the
+[upstream Python 3.16 fix](https://github.com/python-cffi/cffi/pull/287)
+until it ships on PyPI. The distinct basename keeps Dependabot from treating
+the CFFI pin as the sole input for the lockfile. The image build runs
+`pip check` after installing the gateway.
