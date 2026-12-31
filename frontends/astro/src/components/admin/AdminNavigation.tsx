@@ -1,14 +1,14 @@
-import { onSettled, Show } from "solid-js";
-import { initializeClient } from "../../lib/initializeClient";
-import { i18n, m } from "../../lib/i18n";
-import { isAdmin, me } from "../../lib/session";
+import { Show } from "solid-js";
+import { useClientState } from "../../lib/initializeClient";
+import { m } from "../../lib/i18n";
+import { isAdmin } from "../../lib/session";
 
 interface Props {
   currentPath: string;
 }
 
 export default function AdminNavigation(props: Props) {
-  onSettled(() => void initializeClient());
+  const { i18n, me } = useClientState();
   const currentPath = () => props.currentPath.replace(/\/$/, "");
   const linkClass = (path: string) =>
     `sv-nav-link${currentPath() === path ? " is-active" : ""}`;

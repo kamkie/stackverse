@@ -39,6 +39,9 @@ release candidate of `@solidjs/testing-library` for the new renderer.
 Solid batches signal writes. Filter and pagination handlers
 use `onFlush` to read the new values when building API requests. Islands use
 `onSettled` for setup and return cleanup functions for listeners and timers.
+Astro hydrates the islands separately. `useClientState` presents the static
+defaults until each island settles, then exposes the shared translations and
+session. This also handles a cached bundle arriving before the header loads.
 
 `yarn typecheck` runs `astro check` with the TypeScript 6 compatibility API,
 then runs the native TypeScript 7.1 compiler (`@typescript/native`) on the
